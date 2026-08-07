@@ -1,0 +1,12 @@
+# Dependencies (restored with `npm install`)
+node_modules/
+
+# Build output (regenerated with `npm run build`)
+dist/
+
+# Astro's generated types/cache
+.astro/
+
+# Logs and OS noise
+npm-debug.log*
+.DS_Store
