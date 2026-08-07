@@ -5,7 +5,9 @@
   "description": "Flying Submarine — creative technology studio in Beirut. Static website built with Astro + Tailwind CSS.",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/make-placeholders.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/make-placeholders.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "placeholders": "node scripts/make-placeholders.mjs",

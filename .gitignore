@@ -7,6 +7,21 @@ dist/
 # Astro's generated types/cache
 .astro/
 
+# Local QA screenshots (regenerated with `npm run screenshots`)
+screenshots/
+
+# --- Generated placeholder assets ------------------------------------
+# These are created automatically before every dev/build run (see the
+# "prebuild" script), so they are not stored in git.
+# ⚠ WHEN YOU SWAP IN A REAL ASSET at one of these paths, DELETE its
+#   line below so the real file gets committed (see PLACEHOLDERS.md).
+src/assets/images/hero/hero-bg.png
+src/assets/images/services/*.png
+src/assets/posters/work-*.png
+src/assets/images/rental/*.png
+src/assets/images/clients/client-*.svg
+src/assets/images/blog/interactive-walls.png
+
 # Logs and OS noise
 npm-debug.log*
 .DS_Store
