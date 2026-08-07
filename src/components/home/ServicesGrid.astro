@@ -1,0 +1,43 @@
+---
+// =====================================================================
+// SERVICES GRID — the 8 service cards on the home page.
+// The cards' text and images come from src/data/services.ts — edit
+// them THERE, not here. This file only controls the layout.
+// =====================================================================
+import { Image } from 'astro:assets';
+import SectionHeading from '../SectionHeading.astro';
+import { SERVICES } from '../../data/services';
+---
+
+<section id="services" class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+  <SectionHeading eyebrow="Services" title="What we're great at" />
+
+  <div class="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
+    {
+      SERVICES.map((service, i) => (
+        <article
+          class="group"
+          data-reveal
+          style={`--reveal-delay: ${(i % 4) * 90}ms`}
+        >
+          <div class="overflow-hidden rounded-lg border border-line bg-panel">
+            <Image
+              src={service.image}
+              alt={service.title}
+              widths={[400, 800, 1200]}
+              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+              class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+          <p class="mt-5 font-mono text-xs tracking-[0.3em] text-accent">
+            {String(i + 1).padStart(2, '0')}
+          </p>
+          <h3 class="mt-2 font-display text-lg font-bold tracking-tight uppercase">
+            {service.title}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-fog">{service.description}</p>
+        </article>
+      ))
+    }
+  </div>
+</section>

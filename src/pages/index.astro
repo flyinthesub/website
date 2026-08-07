@@ -1,16 +1,16 @@
 ---
 // =====================================================================
 // HOME PAGE — composes all the sections in order.
-// Each section is its own component in src/components/home/.
-// (Sections are added one by one as the build progresses.)
+// Each section is its own component in src/components/home/ — to
+// reorder the page, reorder the tags below.
+// (More sections are added as the build progresses.)
 // =====================================================================
 import BaseLayout from '../layouts/BaseLayout.astro';
-import SectionHeading from '../components/SectionHeading.astro';
+import Hero from '../components/home/Hero.astro';
+import ServicesGrid from '../components/home/ServicesGrid.astro';
 ---
 
 <BaseLayout>
-  <!-- Temporary shell content — replaced by the real Hero + sections next. -->
-  <section class="flex min-h-screen items-center justify-center px-5">
-    <SectionHeading eyebrow="Under construction" title="Video Mapping & VR/AR Experts" center />
-  </section>
+  <Hero />
+  <ServicesGrid />
 </BaseLayout>
