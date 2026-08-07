@@ -1,0 +1,108 @@
+---
+// =====================================================================
+// HEADER — the site navigation, floating over the top of every page.
+// To add/remove a menu item, edit the NAV_LINKS list just below.
+// =====================================================================
+const NAV_LINKS = [
+  { label: 'Home', href: '/' },
+  { label: 'Rental', href: '/rental' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Contact', href: '/#contact' },
+];
+
+// Highlight the link of the page we're currently on.
+const currentPath = Astro.url.pathname;
+---
+
+<header class="absolute inset-x-0 top-0 z-50">
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-5 py-6 md:px-8">
+    <!-- Logo / wordmark -->
+    <a href="/" class="font-display text-lg font-bold tracking-[0.18em] uppercase">
+      Flying<span class="text-accent">Submarine</span>
+    </a>
+
+    <!-- Desktop navigation (hidden on small screens) -->
+    <nav class="hidden md:block" aria-label="Main">
+      <ul class="flex items-center gap-8">
+        {
+          NAV_LINKS.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class:list={[
+                  'font-mono text-xs tracking-[0.25em] uppercase transition-colors hover:text-accent',
+                  currentPath === link.href ? 'text-accent' : 'text-snow',
+                ]}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <!-- Mobile menu button (hidden on desktop) -->
+    <button
+      id="menu-toggle"
+      type="button"
+      class="md:hidden relative z-50 flex h-10 w-10 flex-col items-center justify-center gap-1.5"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Open menu"
+    >
+      <span class="menu-bar block h-0.5 w-6 bg-snow transition-transform"></span>
+      <span class="menu-bar block h-0.5 w-6 bg-snow transition-opacity"></span>
+      <span class="menu-bar block h-0.5 w-6 bg-snow transition-transform"></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu overlay (starts hidden) -->
+  <div
+    id="mobile-menu"
+    class="fixed inset-0 z-40 hidden flex-col items-center justify-center gap-8 bg-ink-deep/95 backdrop-blur md:hidden"
+  >
+    {
+      NAV_LINKS.map((link) => (
+        <a
+          href={link.href}
+          class="font-display text-3xl font-bold tracking-widest uppercase transition-colors hover:text-accent"
+        >
+          {link.label}
+        </a>
+      ))
+    }
+  </div>
+</header>
+
+<script>
+  // Mobile menu open/close. The three .menu-bar spans morph into an X.
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('mobile-menu');
+
+  if (toggle && menu) {
+    const bars = toggle.querySelectorAll('.menu-bar');
+
+    const setOpen = (open: boolean) => {
+      menu.classList.toggle('hidden', !open);
+      menu.classList.toggle('flex', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      document.body.style.overflow = open ? 'hidden' : '';
+      bars[0]?.classList.toggle('translate-y-2', open);
+      bars[0]?.classList.toggle('rotate-45', open);
+      bars[1]?.classList.toggle('opacity-0', open);
+      bars[2]?.classList.toggle('-translate-y-2', open);
+      bars[2]?.classList.toggle('-rotate-45', open);
+    };
+
+    toggle.addEventListener('click', () => {
+      setOpen(menu.classList.contains('hidden'));
+    });
+
+    // Close the menu when a link inside it is clicked.
+    menu.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => setOpen(false));
+    });
+  }
+</script>

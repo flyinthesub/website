@@ -1,0 +1,72 @@
+---
+// =====================================================================
+// FOOTER — address, phone, and social links.
+// All the actual text lives in src/data/site.ts — edit it there.
+// =====================================================================
+import { SITE } from '../data/site';
+import CodeDigits from './CodeDigits.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line bg-ink-deep">
+  <div class="mx-auto max-w-7xl px-5 py-14 md:px-8">
+    <div class="grid gap-10 md:grid-cols-3">
+      <!-- Brand -->
+      <div>
+        <p class="font-display text-lg font-bold tracking-[0.18em] uppercase">
+          Flying<span class="text-accent">Submarine</span>
+        </p>
+        <p class="mt-3 max-w-xs text-sm leading-relaxed text-fog">
+          {SITE.tagline} — {SITE.address}
+        </p>
+      </div>
+
+      <!-- Contact -->
+      <div class="text-sm">
+        <p class="font-mono text-xs tracking-[0.25em] text-fog uppercase">Contact</p>
+        <ul class="mt-3 space-y-2">
+          <li>
+            <a href={`tel:${SITE.phone.replace(/\s/g, '')}`} class="transition-colors hover:text-accent">
+              {SITE.phone}
+            </a>
+          </li>
+          <li class="text-fog">{SITE.address}</li>
+        </ul>
+      </div>
+
+      <!-- Socials -->
+      <div class="text-sm">
+        <p class="font-mono text-xs tracking-[0.25em] text-fog uppercase">Follow us</p>
+        <ul class="mt-3 space-y-2">
+          <li>
+            <a
+              href={SITE.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="transition-colors hover:text-accent"
+            >
+              Instagram ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href={SITE.tiktok}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="transition-colors hover:text-accent"
+            >
+              TikTok ↗
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom strip -->
+    <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
+      <p class="text-xs text-fog">© {year} {SITE.name}. All rights reserved.</p>
+      <CodeDigits length={10} />
+    </div>
+  </div>
+</footer>

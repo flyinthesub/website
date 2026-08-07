@@ -1,0 +1,46 @@
+---
+// =====================================================================
+// CODE DIGITS — the decorative "random code numbers" seen around the
+// original site. Purely cosmetic: a short monospace digit string that
+// quietly flickers. Hidden from screen readers, frozen for users who
+// prefer reduced motion.
+//
+// Usage:  <CodeDigits />            → 6 digits
+//         <CodeDigits length={10} /> → 10 digits
+// =====================================================================
+interface Props {
+  /** How many digits to show. */
+  length?: number;
+  /** Extra Tailwind classes (e.g. to reposition or recolor). */
+  class?: string;
+}
+
+const { length = 6, class: className = '' } = Astro.props;
+
+// Deterministic initial digits so every build produces identical HTML.
+const digits = Array.from({ length }, (_, i) => (i * 7 + 3) % 10).join('');
+---
+
+<span
+  class={`font-mono text-xs tracking-[0.3em] text-fog/60 select-none ${className}`}
+  data-code-digits
+  aria-hidden="true">{digits}</span
+>
+
+<script>
+  // Flicker one random digit at a time. Astro includes this script once
+  // no matter how many <CodeDigits /> are on the page.
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!prefersReduced) {
+    document.querySelectorAll('[data-code-digits]').forEach((node) => {
+      window.setInterval(() => {
+        const chars = (node.textContent ?? '').split('');
+        if (chars.length === 0) return;
+        const i = Math.floor(Math.random() * chars.length);
+        chars[i] = String(Math.floor(Math.random() * 10));
+        node.textContent = chars.join('');
+      }, 220);
+    });
+  }
+</script>
