@@ -1,0 +1,71 @@
+---
+// =====================================================================
+// CONTACT FORM — name, email, budget, link, message.
+//
+// ⚠⚠⚠ TODO(REQUIRED BEFORE LAUNCH) ⚠⚠⚠
+// This form does NOT deliver messages yet! It posts to a placeholder
+// address. To make it work (takes ~5 minutes):
+//   1. Create a free form at https://formspree.io
+//   2. Copy the endpoint URL it gives you
+//   3. Paste it into `formEndpoint` in src/data/site.ts
+// (Alternative if you host on Netlify: Netlify Forms — see README.)
+//
+// The budget dropdown options also live in src/data/site.ts.
+// =====================================================================
+import SectionHeading from './SectionHeading.astro';
+import { SITE } from '../data/site';
+
+const inputClasses =
+  'w-full rounded-md border border-line bg-panel px-4 py-3 text-snow placeholder:text-fog/60 focus:border-accent focus:outline-none';
+---
+
+<section id="contact" class="border-t border-line bg-ink-deep">
+  <div class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+    <SectionHeading eyebrow="Contact" title="Let's build something" />
+
+    <form
+      method="POST"
+      action={SITE.formEndpoint}
+      class="mt-12 grid max-w-2xl gap-6"
+      data-reveal
+    >
+      <div class="grid gap-6 sm:grid-cols-2">
+        <label class="grid gap-2">
+          <span class="font-mono text-xs tracking-[0.25em] text-fog uppercase">Name</span>
+          <input type="text" name="name" required autocomplete="name" class={inputClasses} />
+        </label>
+
+        <label class="grid gap-2">
+          <span class="font-mono text-xs tracking-[0.25em] text-fog uppercase">Email</span>
+          <input type="email" name="email" required autocomplete="email" class={inputClasses} />
+        </label>
+      </div>
+
+      <label class="grid gap-2">
+        <span class="font-mono text-xs tracking-[0.25em] text-fog uppercase">Budget</span>
+        <select name="budget" class={inputClasses}>
+          {SITE.budgetOptions.map((option) => <option value={option}>{option}</option>)}
+        </select>
+      </label>
+
+      <label class="grid gap-2">
+        <span class="font-mono text-xs tracking-[0.25em] text-fog uppercase">
+          Link <span class="normal-case">(your website / project reference — optional)</span>
+        </span>
+        <input type="url" name="link" placeholder="https://" class={inputClasses} />
+      </label>
+
+      <label class="grid gap-2">
+        <span class="font-mono text-xs tracking-[0.25em] text-fog uppercase">Message</span>
+        <textarea name="message" rows="5" required class={inputClasses}></textarea>
+      </label>
+
+      <button
+        type="submit"
+        class="justify-self-start rounded-md bg-accent px-8 py-3 font-display font-bold tracking-wide text-ink uppercase transition-opacity hover:opacity-85"
+      >
+        Send message
+      </button>
+    </form>
+  </div>
+</section>
