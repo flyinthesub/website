@@ -8,7 +8,7 @@
 //
 // Run with:  npm run build && npm run screenshots
 // =====================================================================
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { launchChromium } from './lib/browser.mjs';
@@ -22,7 +22,11 @@ const PAGES = ['/', '/rental', '/blog', '/blog/interactive-walls-floors-tunnels'
 
 // ---------------------------------------------------------------------
 // 1. Start `astro preview` and wait until it answers.
+// Astro's preview keeps running in the background between runs, which
+// would serve OUTDATED files after a rebuild — so stop any old one first.
 // ---------------------------------------------------------------------
+spawnSync('npx', ['astro', 'preview', 'stop'], { cwd: ROOT, stdio: 'ignore' });
+
 const preview = spawn('npx', ['astro', 'preview', '--port', '4321'], {
   cwd: ROOT,
   stdio: 'ignore',
@@ -68,10 +72,18 @@ for (const route of PAGES) {
     await page.evaluate(async () => {
       for (let y = 0; y < document.body.scrollHeight; y += 600) {
         window.scrollTo(0, y);
-        await new Promise((r) => setTimeout(r, 60));
+        await new Promise((r) => setTimeout(r, 120));
       }
       window.scrollTo(0, 0);
     });
+    // Wait until every image has actually finished loading (lazy images
+    // start loading during the scroll above but need a moment to finish).
+    await page
+      .waitForFunction(
+        () => [...document.images].every((img) => img.complete && img.naturalWidth > 0),
+        { timeout: 10000 }
+      )
+      .catch(() => console.warn(`⚠ some images never loaded on ${route}`));
     await page.waitForLoadState('networkidle');
     await page.waitForTimeout(300);
     const file = path.join(OUT, `${slug}-${width}.png`);
@@ -82,4 +94,5 @@ for (const route of PAGES) {
 
 await browser.close();
 preview.kill();
+spawnSync('npx', ['astro', 'preview', 'stop'], { cwd: ROOT, stdio: 'ignore' });
 console.log(`\nDone — open the screenshots/ folder to review.`);

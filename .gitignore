@@ -19,7 +19,7 @@ src/assets/images/hero/hero-bg.png
 src/assets/images/services/*.png
 src/assets/posters/work-*.png
 src/assets/images/rental/*.png
-src/assets/images/clients/client-*.svg
+src/assets/images/clients/client-*.png
 src/assets/images/blog/interactive-walls.png
 
 # Logs and OS noise

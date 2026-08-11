@@ -51,8 +51,10 @@ const IMAGES = [
 ];
 
 // Ten grayscale wordmark "logos" for the Clients & Partners marquee.
+// Rendered to PNG (not left as SVG) so they don't depend on the
+// viewer's installed fonts.
 const CLIENT_LOGOS = Array.from({ length: 10 }, (_, i) => ({
-  out: `src/assets/images/clients/client-${String(i + 1).padStart(2, '0')}.svg`,
+  out: `src/assets/images/clients/client-${String(i + 1).padStart(2, '0')}.png`,
   name: `CLIENT ${String(i + 1).padStart(2, '0')}`,
 }));
 
@@ -120,7 +122,9 @@ for (const logo of CLIENT_LOGOS) {
     continue;
   }
   await mkdir(path.dirname(dest), { recursive: true });
-  await writeFile(dest, clientLogoSvg(logo.name));
+  await sharp(Buffer.from(clientLogoSvg(logo.name)))
+    .png({ compressionLevel: 9 })
+    .toFile(dest);
   console.log(`✓ ${logo.out}`);
 }
 

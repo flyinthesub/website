@@ -32,7 +32,7 @@ Delete each line once it's done — delete the whole file when it's empty.
 - [ ] `src/assets/images/hero/hero-bg.png` — real hero background
 - [ ] `src/assets/images/services/*.png` — 8 real service photos
 - [ ] `src/assets/posters/work-*.png` — real video poster frames
-- [ ] `src/assets/images/clients/client-*.svg` — real client/partner logos
+- [ ] `src/assets/images/clients/client-*.png` — real client/partner logos
 - [ ] `src/assets/images/rental/*.png` — real equipment photos
 - [ ] `src/assets/images/blog/interactive-walls.png` — real blog cover
 - [ ] `public/favicon.svg` — real logo mark (currently an "FS" monogram)

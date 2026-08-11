@@ -12,16 +12,16 @@
 // =====================================================================
 import type { ImageMetadata } from 'astro';
 
-import client01 from '../assets/images/clients/client-01.svg';
-import client02 from '../assets/images/clients/client-02.svg';
-import client03 from '../assets/images/clients/client-03.svg';
-import client04 from '../assets/images/clients/client-04.svg';
-import client05 from '../assets/images/clients/client-05.svg';
-import client06 from '../assets/images/clients/client-06.svg';
-import client07 from '../assets/images/clients/client-07.svg';
-import client08 from '../assets/images/clients/client-08.svg';
-import client09 from '../assets/images/clients/client-09.svg';
-import client10 from '../assets/images/clients/client-10.svg';
+import client01 from '../assets/images/clients/client-01.png';
+import client02 from '../assets/images/clients/client-02.png';
+import client03 from '../assets/images/clients/client-03.png';
+import client04 from '../assets/images/clients/client-04.png';
+import client05 from '../assets/images/clients/client-05.png';
+import client06 from '../assets/images/clients/client-06.png';
+import client07 from '../assets/images/clients/client-07.png';
+import client08 from '../assets/images/clients/client-08.png';
+import client09 from '../assets/images/clients/client-09.png';
+import client10 from '../assets/images/clients/client-10.png';
 
 export interface Client {
   name: string;
