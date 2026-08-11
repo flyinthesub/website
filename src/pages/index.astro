@@ -2,15 +2,29 @@
 // =====================================================================
 // HOME PAGE — composes all the sections in order.
 // Each section is its own component in src/components/home/ — to
-// reorder the page, reorder the tags below.
-// (More sections are added as the build progresses.)
+// reorder the page, reorder the tags below. The text/images inside
+// each section come from src/data/ (see the comments in each file).
 // =====================================================================
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/home/Hero.astro';
 import ServicesGrid from '../components/home/ServicesGrid.astro';
+import WhatWeDo from '../components/home/WhatWeDo.astro';
+import WorkCarousel from '../components/home/WorkCarousel.astro';
+import RentalTeaser from '../components/home/RentalTeaser.astro';
+import BlogTeaser from '../components/home/BlogTeaser.astro';
+import ClientsMarquee from '../components/home/ClientsMarquee.astro';
+import AboutStats from '../components/home/AboutStats.astro';
+import ContactForm from '../components/ContactForm.astro';
 ---
 
 <BaseLayout>
   <Hero />
   <ServicesGrid />
+  <WhatWeDo />
+  <WorkCarousel />
+  <RentalTeaser />
+  <BlogTeaser />
+  <ClientsMarquee />
+  <AboutStats />
+  <ContactForm />
 </BaseLayout>
