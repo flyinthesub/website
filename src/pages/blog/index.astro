@@ -1,0 +1,72 @@
+---
+// =====================================================================
+// BLOG INDEX — lists every post, newest first.
+// Nothing to edit here: posts appear automatically when a .md file is
+// added to src/content/blog/.
+// =====================================================================
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CodeDigits from '../../components/CodeDigits.astro';
+import { SITE } from '../../data/site';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const formatDate = (d: Date) =>
+  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout
+  title={`Blog — ${SITE.name}`}
+  description="Stories and ideas from the Flying Submarine studio: projection mapping, VR/AR, interactive installations and creative technology."
+>
+  <!-- Page header -->
+  <section class="mx-auto max-w-7xl px-5 pt-36 pb-16 md:px-8 md:pt-44">
+    <p class="flex items-center gap-3 font-mono text-xs tracking-[0.35em] text-accent uppercase" data-reveal>
+      <span>Blog</span>
+      <CodeDigits length={6} />
+    </p>
+    <h1
+      class="mt-6 font-display text-4xl leading-tight font-bold tracking-tight uppercase sm:text-5xl md:text-6xl"
+      data-reveal
+      style="--reveal-delay: 120ms"
+    >
+      Stories from the studio
+    </h1>
+  </section>
+
+  <!-- Post list -->
+  <section class="mx-auto max-w-7xl px-5 pb-24 md:px-8 md:pb-32">
+    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        posts.map((post, i) => (
+          <a
+            href={`/blog/${post.id}`}
+            class="group"
+            data-reveal
+            style={`--reveal-delay: ${(i % 3) * 100}ms`}
+          >
+            <div class="overflow-hidden rounded-lg border border-line bg-panel">
+              <Image
+                src={post.data.cover}
+                alt={post.data.coverAlt}
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                class="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <p class="mt-4 font-mono text-xs tracking-[0.25em] text-fog uppercase">
+              {formatDate(post.data.pubDate)}
+            </p>
+            <h2 class="mt-2 font-display text-xl font-bold tracking-tight uppercase group-hover:text-accent">
+              {post.data.title}
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-fog">{post.data.description}</p>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

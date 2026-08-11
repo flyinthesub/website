@@ -1,0 +1,55 @@
+---
+// =====================================================================
+// BLOG POST PAGE — renders one markdown post from src/content/blog/.
+// Nothing to edit here: the page is generated automatically for every
+// post; the markdown body is styled by the "prose" classes below.
+// =====================================================================
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const dateLabel = post.data.pubDate.toLocaleDateString('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<BaseLayout title={`${post.data.title} — ${SITE.name}`} description={post.data.description}>
+  <article class="mx-auto max-w-3xl px-5 pt-36 pb-24 md:pt-44 md:pb-32">
+    <!-- Post header -->
+    <a href="/blog" class="font-mono text-xs tracking-[0.25em] text-fog uppercase hover:text-accent">
+      ← All posts
+    </a>
+    <h1 class="mt-6 font-display text-3xl leading-tight font-bold tracking-tight uppercase sm:text-4xl md:text-5xl">
+      {post.data.title}
+    </h1>
+    <p class="mt-4 font-mono text-xs tracking-[0.25em] text-fog uppercase">{dateLabel}</p>
+
+    <div class="mt-10 overflow-hidden rounded-lg border border-line">
+      <Image
+        src={post.data.cover}
+        alt={post.data.coverAlt}
+        widths={[640, 960, 1400]}
+        sizes="(min-width: 768px) 720px, 100vw"
+        class="w-full object-cover"
+      />
+    </div>
+
+    <!-- The markdown body. "prose" classes style headings, lists, links… -->
+    <div
+      class="prose prose-invert mt-12 max-w-none prose-headings:font-display prose-headings:uppercase prose-headings:tracking-tight prose-a:text-accent prose-strong:text-snow"
+    >
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

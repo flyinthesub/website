@@ -1,0 +1,23 @@
+---
+// =====================================================================
+// 404 PAGE — shown when a visitor hits an address that doesn't exist.
+// =====================================================================
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CodeDigits from '../components/CodeDigits.astro';
+---
+
+<BaseLayout title="Page not found — Flying Submarine">
+  <section class="flex min-h-svh flex-col items-center justify-center gap-6 px-5 text-center">
+    <CodeDigits length={12} />
+    <h1 class="font-display text-7xl font-bold tracking-tight text-accent md:text-9xl">404</h1>
+    <p class="max-w-md text-fog">
+      This page doesn't exist — it may have been moved, or the address has a typo.
+    </p>
+    <a
+      href="/"
+      class="mt-4 rounded-md bg-accent px-8 py-3 font-display font-bold tracking-wide text-ink uppercase transition-opacity hover:opacity-85"
+    >
+      Back to home
+    </a>
+  </section>
+</BaseLayout>

@@ -14,6 +14,9 @@
    ===================================================================== */
 @import "tailwindcss";
 
+/* Nice default styling for blog-post text (the "prose" classes). */
+@plugin "@tailwindcss/typography";
+
 @theme {
   /* ---- Fonts (used as Tailwind classes: font-display / font-body / font-mono) ---- */
   --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
