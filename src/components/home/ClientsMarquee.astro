@@ -1,0 +1,31 @@
+---
+// =====================================================================
+// CLIENTS & PARTNERS — the endlessly scrolling logo strip.
+// Logos come from src/data/clients.ts — edit them THERE.
+// The list is rendered twice so the CSS animation can loop seamlessly;
+// with "reduce motion" enabled it becomes a static wrapped grid.
+// =====================================================================
+import { Image } from 'astro:assets';
+import SectionHeading from '../SectionHeading.astro';
+import { CLIENTS } from '../../data/clients';
+---
+
+<section class="border-y border-line bg-ink-deep py-24 md:py-28">
+  <div class="mx-auto max-w-7xl px-5 md:px-8">
+    <SectionHeading eyebrow="Clients & partners" title="Trusted by great brands" />
+  </div>
+
+  <div class="mt-12 overflow-hidden" data-reveal>
+    <div class="marquee-track flex w-max items-center gap-16 pr-16">
+      {
+        [...CLIENTS, ...CLIENTS].map((client) => (
+          <Image
+            src={client.logo}
+            alt={client.name}
+            class="h-10 w-auto opacity-50 grayscale transition-opacity hover:opacity-100"
+          />
+        ))
+      }
+    </div>
+  </div>
+</section>

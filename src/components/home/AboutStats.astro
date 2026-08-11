@@ -1,0 +1,36 @@
+---
+// =====================================================================
+// ABOUT US — short intro plus the big statistics.
+// The numbers live in src/data/site.ts (stats) — edit them THERE.
+// The intro paragraph lives right here.
+// =====================================================================
+import SectionHeading from '../SectionHeading.astro';
+import { SITE } from '../../data/site';
+---
+
+<section id="about" class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
+  <SectionHeading eyebrow="About us" title="Small team, big builds" />
+
+  <p class="mt-8 max-w-2xl text-base leading-relaxed text-fog md:text-lg" data-reveal>
+    From a single projector to a city-block façade: since 2019 we've delivered
+    creative technology for agencies, brands and institutions across the region
+    and far beyond it.
+  </p>
+
+  <dl class="mt-14 grid gap-10 sm:grid-cols-3">
+    {
+      SITE.stats.map((stat, i) => (
+        <div
+          class="border-t border-line pt-6"
+          data-reveal
+          style={`--reveal-delay: ${i * 120}ms`}
+        >
+          <dd class="font-display text-5xl font-bold tracking-tight text-accent md:text-6xl">
+            {stat.value}
+          </dd>
+          <dt class="mt-2 font-mono text-xs tracking-[0.3em] text-fog uppercase">{stat.label}</dt>
+        </div>
+      ))
+    }
+  </dl>
+</section>
