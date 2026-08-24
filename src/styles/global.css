@@ -18,21 +18,23 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  /* ---- Fonts (used as Tailwind classes: font-display / font-body / font-mono) ---- */
-  --font-display: "Space Grotesk Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  /* ---- Fonts (used as Tailwind classes: font-display / font-body / font-mono) ----
+     Mozilla Text is the typeface the original fly-sub.com uses (with
+     Inter as its fallback); IBM Plex Mono covers the little code digits. */
+  --font-display: "Mozilla Text", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-body: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, "Courier New", monospace;
 
-  /* ---- Brand colors (used as Tailwind classes: bg-ink, text-snow, text-accent, ...) ---- */
+  /* ---- Brand colors (used as Tailwind classes: bg-ink, text-snow, text-accent, ...)
+     Taken from the original site's CSS: accent rgb(59,176,134), panels
+     rgb(31,31,31), muted text rgb(153,153,153) on pure black. ---- */
   --color-ink: #0a0a0b;      /* main page background — near black */
-  --color-ink-deep: #060607; /* even darker: footer, mobile menu overlay */
-  --color-panel: #131316;    /* cards and raised panels */
-  --color-line: #26262b;     /* subtle borders and dividers */
-  --color-fog: #a3a3ab;      /* muted / secondary text */
-  --color-snow: #f7f7f5;     /* primary text */
-  /* TODO(verify): accent picked to suit the dark/bold aesthetic — compare
-     against the live Framer site once network access is available. */
-  --color-accent: #c6ff3d;   /* signal green — links, highlights, hover states */
+  --color-ink-deep: #050506; /* even darker: footer, mobile menu overlay */
+  --color-panel: #1f1f1f;    /* cards and raised panels */
+  --color-line: #2e2e2e;     /* subtle borders and dividers */
+  --color-fog: #999999;      /* muted / secondary text */
+  --color-snow: #ffffff;     /* primary text */
+  --color-accent: #3bb086;   /* brand green — links, highlights, hover states */
 }
 
 /* ---------------------------------------------------------------------

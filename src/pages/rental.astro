@@ -2,6 +2,8 @@
 // =====================================================================
 // RENTAL PAGE — the equipment catalogue.
 // The categories and items come from src/data/rental.ts — edit THERE.
+// Every category is a section with a photo card per item, like the
+// original site.
 // =====================================================================
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -9,14 +11,16 @@ import SectionHeading from '../components/SectionHeading.astro';
 import CodeDigits from '../components/CodeDigits.astro';
 import { RENTAL } from '../data/rental';
 import { SITE } from '../data/site';
+
+const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 ---
 
 <BaseLayout
-  title={`Equipment Rental — ${SITE.name}`}
-  description="Rent projectors, screens, monitors, touchscreens and webcams in Lebanon — professional AV equipment with support from the Flying Submarine team."
+  title={`Rent Our Equipment — ${SITE.name}`}
+  description="Rent projectors, screens, LED panels, touchscreens, computing power, sensors and ready-made installations in Lebanon — professional AV equipment with support from the Flying Submarine team."
 >
   <!-- Page header -->
-  <section class="mx-auto max-w-7xl px-5 pt-36 pb-16 md:px-8 md:pt-44">
+  <section class="mx-auto max-w-7xl px-5 pt-36 pb-12 md:px-8 md:pt-44">
     <p class="flex items-center gap-3 font-mono text-xs tracking-[0.35em] text-accent uppercase" data-reveal>
       <span>Rental</span>
       <CodeDigits length={6} />
@@ -28,51 +32,62 @@ import { SITE } from '../data/site';
     >
       Rent our equipment
     </h1>
-    <p class="mt-6 max-w-2xl text-base leading-relaxed text-fog md:text-lg" data-reveal style="--reveal-delay: 240ms">
-      Professional AV gear for events, productions and installations — delivered,
-      set up and supported by our team. Tell us what you're planning and we'll
-      recommend the right kit.
-    </p>
   </section>
 
-  <!-- Catalogue -->
-  <section class="mx-auto max-w-7xl px-5 pb-24 md:px-8 md:pb-32">
-    <div class="grid gap-10 md:grid-cols-2">
+  <!-- Category index -->
+  <nav class="mx-auto max-w-7xl px-5 pb-12 md:px-8" aria-label="Equipment categories" data-reveal>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2">
       {
-        RENTAL.map((category, i) => (
-          <article
-            class="overflow-hidden rounded-lg border border-line bg-panel"
-            data-reveal
-            style={`--reveal-delay: ${(i % 2) * 100}ms`}
-          >
-            <Image
-              src={category.image}
-              alt={category.name}
-              widths={[480, 800, 1200]}
-              sizes="(min-width: 768px) 50vw, 100vw"
-              class="aspect-[16/9] w-full object-cover"
-            />
-            <div class="p-7">
-              <p class="font-mono text-xs tracking-[0.3em] text-accent">
-                {String(i + 1).padStart(2, '0')}
-              </p>
-              <h2 class="mt-2 font-display text-2xl font-bold tracking-tight uppercase">
-                {category.name}
-              </h2>
-              <p class="mt-3 text-sm leading-relaxed text-fog">{category.description}</p>
-              <ul class="mt-5 space-y-2">
-                {category.items.map((item) => (
-                  <li class="flex items-baseline gap-3 text-sm">
-                    <span class="text-accent">—</span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </article>
+        RENTAL.map((category) => (
+          <li>
+            <a
+              href={`#${slug(category.name)}`}
+              class="font-mono text-xs tracking-[0.2em] text-fog uppercase transition-colors hover:text-accent"
+            >
+              {category.name}
+            </a>
+          </li>
         ))
       }
-    </div>
+    </ul>
+  </nav>
+
+  <!-- Catalogue -->
+  <section class="mx-auto max-w-7xl space-y-16 px-5 pb-24 md:px-8 md:pb-32">
+    {
+      RENTAL.map((category, i) => (
+        <div id={slug(category.name)} class="scroll-mt-28">
+          <div class="flex items-baseline gap-4 border-b border-line pb-4">
+            <span class="font-mono text-xs tracking-[0.3em] text-accent">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h2 class="font-display text-2xl font-bold tracking-tight uppercase md:text-3xl">
+              {category.name}
+            </h2>
+          </div>
+
+          <ul class="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
+            {category.items.map((item) => (
+              <li
+                class="overflow-hidden rounded-lg border border-line bg-panel"
+                data-reveal
+              >
+                <Image
+                  src={item.image}
+                  alt={item.name}
+                  widths={[320, 480, 640]}
+                  sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
+                  class="aspect-square w-full object-cover"
+                />
+                <p class="p-4 font-display text-xs font-bold tracking-wide uppercase">
+                  {item.name}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
   </section>
 
   <!-- Call to action -->

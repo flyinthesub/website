@@ -1,6 +1,8 @@
 // =====================================================================
 // SITE-WIDE INFORMATION — the single place to edit contact details,
 // social links, stats, and the contact-form service URL.
+// Contact details, socials and budget ranges match the original
+// fly-sub.com site (see reference/copy.md).
 //
 // HOW TO EDIT: change the text between the quotes and save. The site
 // rebuilds automatically while `npm run dev` is running.
@@ -15,15 +17,16 @@ export const SITE = {
     'Flying Submarine is a creative technology studio in Beirut — projection mapping, VR/AR, holograms, laser shows, robotics, 3D printing, laser cutting and face tracking for brands and events worldwide.',
 
   // ---- Contact details (shown in the footer) ----
-  // TODO(placeholder): replace with the exact street address shown on the current site's footer.
-  address: 'Beirut, Lebanon',
-  // TODO(placeholder): replace with the real phone number (format it exactly as you want it displayed).
-  phone: '+961 00 000 000',
+  address: 'Centre Dedeyan, Dawra, Beirut Lebanon',
+  phone: '+961 71 049 676',
+
+  // ---- Footer strapline (as on the original site) ----
+  footerTagline: 'Projection Mapping & Virtual Reality Experts',
+  footerBlurb:
+    'We create what you have in mind, by combining technology, manufacturing & design.',
 
   // ---- Social links ----
-  // Found via search — please verify this is your Instagram account.
   instagram: 'https://www.instagram.com/flyingsubmarinelb/',
-  // TODO(placeholder): paste your real TikTok profile URL.
   tiktok: 'https://www.tiktok.com/@flyingsubmarinelb',
 
   // ---- Contact form ----
@@ -34,19 +37,20 @@ export const SITE = {
   formEndpoint: 'https://formspree.io/f/YOUR_FORM_ID',
 
   // ---- Budget options offered in the contact form dropdown ----
-  // TODO(verify): adjust these ranges to match the live site's dropdown.
   budgetOptions: [
-    'Under $1,000',
-    '$1,000 – $5,000',
-    '$5,000 – $20,000',
-    '$20,000+',
-    'Not sure yet',
+    '$0 - $1000',
+    '$1000 - $5000',
+    '$5 000 - $10 000',
+    '$10 000 - $20 000',
+    '$20 000 - $50 000',
+    '$50 000 - $100 000',
+    'Above $100 000',
   ],
 
   // ---- "About us" statistics ----
   stats: [
     { value: '230+', label: 'Projects completed' },
-    { value: '20+', label: 'Countries' },
-    { value: '74', label: 'Happy clients' },
+    { value: '20+', label: 'Countries & more to come' },
+    { value: '74', label: 'Satisfied clients' },
   ],
 };

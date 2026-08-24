@@ -84,7 +84,9 @@ async function collectPageHtml() {
 // ---------------------------------------------------------------------
 function extractAssetUrls(htmls) {
   const urls = new Set();
-  const re = /https:\/\/framerusercontent\.com\/[A-Za-z0-9/%._-]+/g;
+  // framerusercontent.com hosts the Framer-managed media; ik.imagekit.io
+  // hosts the rental-catalogue item photos.
+  const re = /https:\/\/(?:framerusercontent\.com|ik\.imagekit\.io)\/[A-Za-z0-9/%._-]+/g;
   for (const html of htmls) {
     for (const m of html.matchAll(re)) {
       // Strip resize params like ?scale-down-to=1024 to get the original.

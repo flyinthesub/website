@@ -18,7 +18,15 @@ const OUT = path.join(ROOT, 'screenshots');
 const WIDTHS = [375, 768, 1440];
 
 // Pages to shoot. Add new pages here as the site grows.
-const PAGES = ['/', '/rental', '/blog', '/blog/interactive-walls-floors-tunnels'];
+const PAGES = [
+  '/',
+  '/rental',
+  '/blog',
+  '/blog/interactive-walls-floors-tunnels',
+  '/blog/projection-mapping-for-events',
+  '/blog/holograms-for-events',
+  '/blog/ar-mirrors-for-events',
+];
 
 // ---------------------------------------------------------------------
 // 1. Start `astro preview` and wait until it answers.

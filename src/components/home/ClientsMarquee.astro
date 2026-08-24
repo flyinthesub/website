@@ -10,9 +10,9 @@ import SectionHeading from '../SectionHeading.astro';
 import { CLIENTS } from '../../data/clients';
 ---
 
-<section class="border-y border-line bg-ink-deep py-24 md:py-28">
+<section id="clients" class="border-y border-line bg-ink-deep py-24 md:py-28">
   <div class="mx-auto max-w-7xl px-5 md:px-8">
-    <SectionHeading eyebrow="Clients & partners" title="Trusted by great brands" />
+    <SectionHeading eyebrow="Clients & partners" title="People we got the chance to work with" />
   </div>
 
   <div class="mt-12 overflow-hidden" data-reveal>
@@ -22,7 +22,7 @@ import { CLIENTS } from '../../data/clients';
           <Image
             src={client.logo}
             alt={client.name}
-            class="h-10 w-auto opacity-50 grayscale transition-opacity hover:opacity-100"
+            class="h-12 w-auto opacity-80 transition-opacity hover:opacity-100"
           />
         ))
       }

@@ -21,11 +21,10 @@ Built with [Astro](https://astro.build) + [Tailwind CSS](https://tailwindcss.com
    you, and paste it into `formEndpoint` in `src/data/site.ts`.
    (Hosting on Netlify? Netlify Forms works too — ask Claude Code to
    switch the form over.)
-2. **Swap in the real images/videos** — the site currently shows
-   generated placeholder images. `PLACEHOLDERS.md` is the complete
-   checklist and explains the one-command swap (`npm run fetch-assets`).
-3. Verify the details in `src/data/site.ts` — address, phone,
-   Instagram/TikTok links (marked with `TODO`).
+
+That's the only remaining task: all images, videos, logos, copy and
+contact details were swapped in from the original fly-sub.com site
+(archived under `reference/` — see `PLACEHOLDERS.md` for what was done).
 
 ---
 
@@ -73,10 +72,8 @@ the post.
 ### Replacing an image
 
 Drop the new file into the matching folder under `src/assets/images/`
-and update the import path in the relevant `src/data/*.ts` file (or keep
-the same file name and delete its line from `.gitignore` — see
-`PLACEHOLDERS.md` for the full story). Images are automatically resized
-and optimized at build time.
+and update the import path in the relevant `src/data/*.ts` file. Images
+are automatically resized and optimized at build time.
 
 ### Adding a work video
 
@@ -131,8 +128,10 @@ src/
   styles/        ← global.css: colors, fonts, animations
 public/
   videos/        ← work-carousel .mp4 files (served as-is)
-scripts/         ← helper tools (placeholders, asset download, QA shots)
-PLACEHOLDERS.md  ← ⚠ what still needs real content, and how to swap it
+scripts/         ← helper tools (reference capture, asset download, QA shots)
+reference/       ← archive of the original fly-sub.com (copy.md + manifest
+                   in git; heavy screenshots/HTML/assets stay local)
+PLACEHOLDERS.md  ← ⚠ the one remaining before-launch task
 ```
 
 ## Helper commands
@@ -142,6 +141,7 @@ npm run dev          # live preview while editing
 npm run build        # produce the deployable site in dist/
 npm run preview      # preview the built dist/ locally
 npm run screenshots  # save phone/tablet/desktop screenshots of every page
-npm run fetch-assets # download the original Framer assets (needs network
-                     # access to framerusercontent.com — see PLACEHOLDERS.md)
+npm run fetch-assets # re-download the original site's assets into
+                     # reference/ (needs network access to
+                     # framerusercontent.com and ik.imagekit.io)
 ```

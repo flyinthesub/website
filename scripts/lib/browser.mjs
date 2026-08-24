@@ -5,9 +5,21 @@ import { chromium } from 'playwright';
 import { readdirSync, existsSync } from 'node:fs';
 import path from 'node:path';
 
+// Chromium doesn't read HTTPS_PROXY on headless Linux, so environments
+// whose only egress is a proxy (e.g. Claude Code on the web) need it
+// passed explicitly. localhost stays direct for `astro preview`.
+// The TLS 1.2 cap is for the same environments: their TLS-intercepting
+// proxy resets Chromium's TLS 1.3 handshake but accepts 1.2.
+function proxyOptions() {
+  const server = process.env.HTTPS_PROXY ?? process.env.https_proxy;
+  if (!server) return {};
+  const bypass = process.env.NO_PROXY ?? process.env.no_proxy ?? 'localhost,127.0.0.1';
+  return { proxy: { server, bypass }, args: ['--ssl-version-max=tls1.2'] };
+}
+
 export async function launchChromium() {
   try {
-    return await chromium.launch();
+    return await chromium.launch(proxyOptions());
   } catch {
     /* fall through to manual executable discovery */
   }
@@ -29,5 +41,5 @@ export async function launchChromium() {
   if (candidates.length === 0) {
     throw new Error(`No Chromium executable found under ${base}`);
   }
-  return chromium.launch({ executablePath: candidates[0] });
+  return chromium.launch({ executablePath: candidates[0], ...proxyOptions() });
 }

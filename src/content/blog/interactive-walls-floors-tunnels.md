@@ -1,9 +1,10 @@
 ---
-title: 'Interactive walls, floors & tunnels'
-description: 'How motion-reactive projection turns plain surfaces into playable spaces — and where it works best.'
+title: 'Interactive walls, floors & tunnels: Engage your guests like never before'
+description: 'How motion-reactive projection turns walls, floors and tunnels into playable spaces — applications, how it works, and what it costs.'
+# The original site shows only the year (2026) on posts; the day is approximate.
 pubDate: 2026-07-15
-cover: '../../assets/images/blog/interactive-walls.png'
-coverAlt: 'Visitors playing with a motion-reactive projected wall'
+cover: '../../assets/images/blog/interactive-walls.jpg'
+coverAlt: 'Guests walking across an interactive floor of golden particles'
 ---
 
 <!-- ================================================================
@@ -11,34 +12,53 @@ TO ADD A NEW BLOG POST: copy this file, rename it (the file name
 becomes the web address), update the details between the --- lines
 above, and write your text below in Markdown. That's it — the blog
 index, home-page teaser and the post's page appear automatically.
-
-TODO(placeholder): the title is real, but this body text was written
-as a stand-in — replace it with the actual article from the live site
-(see PLACEHOLDERS.md).
 ================================================================= -->
 
-Walk past one of our interactive walls and it reacts to you — colors ripple
-where your hand moves, particles scatter where you step. It looks like magic,
-but the recipe is simple: a projector, a depth camera, and software we build
-in-house.
+## What Are Interactive Installations?
 
-## How it works
+Interactive walls, floors and tunnels use motion detection and projection
+mapping to respond to guests' movements. Walking through a tunnel, stepping
+on a floor, or touching a wall can trigger animations, characters, or
+effects.
 
-A camera watches the surface and detects motion in real time. Our software
-turns that movement into signals for the visuals — so the wall, floor or
-tunnel becomes a living canvas that responds instantly to every visitor.
+![Guests interacting with a motion-reactive installation](../../assets/images/blog/interactive-walls-1.jpg)
 
-## Where it shines
+## Applications for Brands and Private Clients
 
-- **Retail & malls** — shoppers stop, play and stay longer.
-- **Events & exhibitions** — a queue-friendly attraction that needs no
-  instructions.
-- **Kids' zones & museums** — education that doesn't feel like education.
+Interactive installations captivate audiences, increase engagement, and
+create shareable content for social media.
 
-## Built to fit your space
+### Weddings and Private Parties
 
-Every installation is tailored: single wall, full tunnel, or an entire floor.
-Content is custom-designed to match your brand, and the system runs unattended
-day after day.
+From animated floors that react to dancing guests to walls where characters
+bow or wave, interactive installations make events unforgettable.
 
-Want one in your venue? [Get in touch](/#contact) — we'll bring the demo.
+## Case Study: NYX / AR Mirror / Interactive Wall
+
+At the NYX activation, interactive walls responded to guest movements with
+characters that bowed back. These installations delighted attendees and
+produced highly shareable moments.
+
+![The NYX activation's interactive wall in action](../../assets/images/blog/interactive-walls-2.jpg)
+
+## How They Work
+
+1. Motion sensors detect movement
+2. Real-time projection or digital display reacts
+3. Custom animations or characters trigger interactions
+4. Staff monitors the installation during the event
+
+## Pricing
+
+Prices vary by size, complexity, and number of interactive elements. Small
+private setups start around $2,500; large corporate activations can reach
+$50,000+.
+
+![A large-scale interactive floor installation](../../assets/images/blog/interactive-walls-3.jpg)
+
+## Why Choose Flying Submarine?
+
+We create tailor-made interactive experiences worldwide, using cutting-edge
+technology and creative design to leave a lasting impression.
+
+[Bring Interactive Installations to your event.](/#contact)

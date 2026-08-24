@@ -13,7 +13,7 @@ import { WORK } from '../../data/work';
 <section id="work" class="py-24 md:py-32">
   <div class="mx-auto max-w-7xl px-5 md:px-8">
     <div class="flex flex-wrap items-end justify-between gap-6">
-      <SectionHeading eyebrow="Our work" title="Selected projects" />
+      <SectionHeading eyebrow="Selected projects" title="Our work" />
 
       <!-- Prev / next arrows (the track also scrolls by touch/drag) -->
       <div class="flex gap-3" data-reveal>
@@ -35,6 +35,19 @@ import { WORK } from '../../data/work';
         </button>
       </div>
     </div>
+
+    <!-- Intro lines + call to action (copy from the original site) -->
+    <div class="mt-8 max-w-xl space-y-2 text-base leading-relaxed text-fog" data-reveal>
+      <p>→ Customize, adapt &amp; evolve in our innovation Hub.</p>
+      <p>→ Anything is possible. We create everything, from the design to the actual product.</p>
+    </div>
+    <a
+      href="/#contact"
+      class="mt-8 inline-block rounded-md bg-accent px-8 py-3 font-display font-bold tracking-wide text-ink uppercase transition-opacity hover:opacity-85"
+      data-reveal
+    >
+      Start a new project
+    </a>
   </div>
 
   <!-- The scrollable track. snap-x makes cards click into place. -->
@@ -44,7 +57,7 @@ import { WORK } from '../../data/work';
   >
     {
       WORK.map((item) => (
-        <figure class="w-[85vw] max-w-[560px] flex-none snap-start sm:w-[60vw] md:w-[45vw]">
+        <figure class="w-[60vw] max-w-[320px] flex-none snap-start sm:w-[38vw] md:w-[24vw]">
           <div class="overflow-hidden rounded-lg border border-line bg-panel">
             {item.video ? (
               <video
@@ -52,7 +65,7 @@ import { WORK } from '../../data/work';
                 preload="none"
                 playsinline
                 poster={item.poster.src}
-                class="aspect-video w-full object-cover"
+                class="aspect-[9/16] w-full object-cover"
               >
                 <source src={item.video} type="video/mp4" />
               </video>
@@ -62,9 +75,9 @@ import { WORK } from '../../data/work';
                 <Image
                   src={item.poster}
                   alt={item.title}
-                  widths={[480, 800, 1120]}
-                  sizes="(min-width: 768px) 45vw, 85vw"
-                  class="aspect-video w-full object-cover"
+                  widths={[320, 480, 720]}
+                  sizes="(min-width: 768px) 24vw, 60vw"
+                  class="aspect-[9/16] w-full object-cover"
                 />
                 <span class="absolute inset-0 flex items-center justify-center">
                   <span class="flex h-14 w-14 items-center justify-center rounded-full border border-snow/40 bg-ink/60 text-xl backdrop-blur-sm">

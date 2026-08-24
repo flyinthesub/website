@@ -1,21 +1,37 @@
 ---
 // =====================================================================
-// ABOUT US — short intro plus the big statistics.
+// ABOUT US — the studio story plus the big statistics.
 // The numbers live in src/data/site.ts (stats) — edit them THERE.
-// The intro paragraph lives right here.
+// The paragraphs are the original site's "About Us." text
+// (see reference/copy.md).
 // =====================================================================
 import SectionHeading from '../SectionHeading.astro';
 import { SITE } from '../../data/site';
 ---
 
 <section id="about" class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
-  <SectionHeading eyebrow="About us" title="Small team, big builds" />
+  <SectionHeading eyebrow="Since 2019" title="About us" />
 
-  <p class="mt-8 max-w-2xl text-base leading-relaxed text-fog md:text-lg" data-reveal>
-    From a single projector to a city-block façade: since 2019 we've delivered
-    creative technology for agencies, brands and institutions across the region
-    and far beyond it.
-  </p>
+  <div class="mt-8 max-w-2xl space-y-5 text-base leading-relaxed text-fog md:text-lg" data-reveal>
+    <p>
+      Flying Submarine was founded in 2019 by a team of designers, developers,
+      and skilled workers to meet the demands of a rapidly evolving world. As
+      digital technology experts, we specialize in creating innovative and
+      unique experiences, from design and prototyping to the final product. We
+      don't shy away from challenges and embrace new frontiers, as we bring
+      imaginations to life.
+    </p>
+    <p>
+      Our bold approach and commitment to excellence make us the go-to partner
+      for both personal and business projects. At Flying Submarine, we offer a
+      one-of-a-kind experience by incorporating cutting-edge technology into
+      every project.
+    </p>
+    <p>
+      So whether it's a personal project or a business venture, let us help
+      you bring your ideas to life without any limits.
+    </p>
+  </div>
 
   <dl class="mt-14 grid gap-10 sm:grid-cols-3">
     {

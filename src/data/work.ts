@@ -1,26 +1,28 @@
 // =====================================================================
 // OUR WORK — the videos in the home page carousel.
+// These are the 10 real project videos from the original fly-sub.com
+// site (all portrait / phone-format footage).
 //
 // HOW TO EDIT:
 //  - Each { ... } block is one carousel card.
-//  - `video`: path to an .mp4 inside public/videos/ (e.g.
-//    '/videos/my-project.mp4'). Set to null while there's no file yet —
-//    the card then shows just the poster image.
+//  - `video`: path to an .mp4 inside public/videos/. Set to null to
+//    show just the poster image.
 //  - `poster`: the preview image shown before the video plays.
-//
-// TODO(placeholder): no videos are downloaded yet (network to Framer was
-// blocked) and titles are invented. Run the asset swap described in
-// PLACEHOLDERS.md, drop the .mp4 files into public/videos/, then fill
-// in the `video` fields below.
+//  - Titles are short descriptions of the footage (the original site
+//    shows the videos without captions).
 // =====================================================================
 import type { ImageMetadata } from 'astro';
 
-import poster01 from '../assets/posters/work-01.png';
-import poster02 from '../assets/posters/work-02.png';
-import poster03 from '../assets/posters/work-03.png';
-import poster04 from '../assets/posters/work-04.png';
-import poster05 from '../assets/posters/work-05.png';
-import poster06 from '../assets/posters/work-06.png';
+import poster01 from '../assets/posters/work-01.jpg';
+import poster02 from '../assets/posters/work-02.jpg';
+import poster03 from '../assets/posters/work-03.jpg';
+import poster04 from '../assets/posters/work-04.jpg';
+import poster05 from '../assets/posters/work-05.jpg';
+import poster06 from '../assets/posters/work-06.jpg';
+import poster07 from '../assets/posters/work-07.jpg';
+import poster08 from '../assets/posters/work-08.jpg';
+import poster09 from '../assets/posters/work-09.jpg';
+import poster10 from '../assets/posters/work-10.jpg';
 
 export interface WorkItem {
   title: string;
@@ -30,10 +32,14 @@ export interface WorkItem {
 }
 
 export const WORK: WorkItem[] = [
-  { title: 'Building projection mapping', video: null, poster: poster01 },
-  { title: 'Immersive VR experience', video: null, poster: poster02 },
-  { title: 'Holographic product launch', video: null, poster: poster03 },
-  { title: 'Laser show', video: null, poster: poster04 },
-  { title: 'Interactive installation', video: null, poster: poster05 },
-  { title: 'Kinetic robotics build', video: null, poster: poster06 },
+  { title: 'Mapped sculpture projection', video: '/videos/work-01.mp4', poster: poster01 },
+  { title: 'Garden laser & light show', video: '/videos/work-02.mp4', poster: poster02 },
+  { title: 'AR mirror activation', video: '/videos/work-03.mp4', poster: poster03 },
+  { title: 'Façade projection mapping', video: '/videos/work-04.mp4', poster: poster04 },
+  { title: 'Product reveal hologram', video: '/videos/work-05.mp4', poster: poster05 },
+  { title: 'Flame & laser installation', video: '/videos/work-06.mp4', poster: poster06 },
+  { title: 'Interactive particle floor', video: '/videos/work-07.mp4', poster: poster07 },
+  { title: 'Projection-mapped art piece', video: '/videos/work-08.mp4', poster: poster08 },
+  { title: 'Video-mapped retail boxes', video: '/videos/work-09.mp4', poster: poster09 },
+  { title: 'Building mapping — nature theme', video: '/videos/work-10.mp4', poster: poster10 },
 ];

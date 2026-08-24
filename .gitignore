@@ -10,17 +10,14 @@ dist/
 # Local QA screenshots (regenerated with `npm run screenshots`)
 screenshots/
 
-# --- Generated placeholder assets ------------------------------------
-# These are created automatically before every dev/build run (see the
-# "prebuild" script), so they are not stored in git.
-# ⚠ WHEN YOU SWAP IN A REAL ASSET at one of these paths, DELETE its
-#   line below so the real file gets committed (see PLACEHOLDERS.md).
-src/assets/images/hero/hero-bg.png
-src/assets/images/services/*.png
-src/assets/posters/work-*.png
-src/assets/images/rental/*.png
-src/assets/images/clients/client-*.png
-src/assets/images/blog/interactive-walls.png
+# --- Reference archive of the original fly-sub.com site ----------------
+# copy.md (all the original text) and assets-manifest.json (what was
+# downloaded from where) are small and useful, so they stay in git.
+# The heavy raw archives can be regenerated with
+# `node scripts/capture-reference.mjs` + `npm run fetch-assets`.
+reference/html/
+reference/screenshots/
+reference/original-assets/
 
 # Logs and OS noise
 npm-debug.log*

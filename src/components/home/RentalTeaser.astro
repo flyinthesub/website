@@ -2,11 +2,11 @@
 // =====================================================================
 // RENTAL TEASER — the home-page block linking to the /rental page.
 // Edit the text right here; the image comes from
-// src/assets/images/rental/rental-teaser.png.
+// src/assets/images/rental/rental-teaser.jpg.
 // =====================================================================
 import { Image } from 'astro:assets';
 import CodeDigits from '../CodeDigits.astro';
-import teaserImage from '../../assets/images/rental/rental-teaser.png';
+import teaserImage from '../../assets/images/rental/rental-teaser.jpg';
 ---
 
 <section class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
@@ -18,7 +18,7 @@ import teaserImage from '../../assets/images/rental/rental-teaser.png';
     <div class="overflow-hidden">
       <Image
         src={teaserImage}
-        alt="Projectors, screens and AV equipment available for rent"
+        alt="Vortex tunnel — one of our ready-made rental installations"
         widths={[480, 800, 1200, 1600]}
         sizes="(min-width: 768px) 50vw, 100vw"
         class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
@@ -34,11 +34,11 @@ import teaserImage from '../../assets/images/rental/rental-teaser.png';
         Rent our equipment
       </h2>
       <p class="leading-relaxed text-fog">
-        Projectors, screens, monitors, touchscreens and webcams — professional
-        AV gear for your event or production, with our team a phone call away.
+        Discover our rental catalogue with a large selection of projectors,
+        screens, monitors, touchscreens and webcams.
       </p>
       <p class="font-mono text-xs tracking-[0.25em] text-accent uppercase">
-        Browse the catalogue →
+        Rental catalogue →
       </p>
     </div>
   </a>

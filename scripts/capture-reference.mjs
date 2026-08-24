@@ -24,10 +24,11 @@ const page = await browser.newPage();
 // Discover pages: the three main ones plus every blog post.
 const pages = ['/', '/rental', '/blog'];
 await page.goto(SITE + '/blog', { waitUntil: 'networkidle' });
-const postLinks = await page.$$eval('a[href^="/blog/"]', (as) => [
-  ...new Set(as.map((a) => a.getAttribute('href'))),
+// Framer renders relative ("./blog/x") or absolute hrefs — normalize all.
+const postLinks = await page.$$eval('a[href*="blog/"]', (as) => [
+  ...new Set(as.map((a) => new URL(a.href).pathname)),
 ]);
-pages.push(...postLinks.filter((l) => l && l !== '/blog'));
+pages.push(...postLinks.filter((l) => l && l.startsWith('/blog/') && l !== '/blog'));
 
 await mkdir(path.join(ROOT, 'reference/html'), { recursive: true });
 await mkdir(path.join(ROOT, 'reference/screenshots'), { recursive: true });
