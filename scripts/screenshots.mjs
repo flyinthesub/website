@@ -84,12 +84,19 @@ for (const route of PAGES) {
       }
       window.scrollTo(0, 0);
     });
-    // Wait until every image has actually finished loading (lazy images
-    // start loading during the scroll above but need a moment to finish).
+    // Lazy images only load once they intersect the viewport — which a
+    // fast programmatic scroll (or a marquee that slides them in) can
+    // miss entirely. Force them all eager, then wait for every image.
+    await page.evaluate(() => {
+      document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+        img.loading = 'eager';
+        if (!img.complete) img.src = img.src; // re-kick the request
+      });
+    });
     await page
       .waitForFunction(
         () => [...document.images].every((img) => img.complete && img.naturalWidth > 0),
-        { timeout: 10000 }
+        { timeout: 20000 }
       )
       .catch(() => console.warn(`⚠ some images never loaded on ${route}`));
     await page.waitForLoadState('networkidle');
