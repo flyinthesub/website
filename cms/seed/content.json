@@ -1,0 +1,993 @@
+{
+  "global": {
+    "siteName": "Flying Submarine",
+    "tagline": "Video Mapping & VR/AR Experts",
+    "metaDescription": "Flying Submarine is a creative technology studio in Beirut — projection mapping, VR/AR, holograms, laser shows, robotics, 3D printing, laser cutting and face tracking for brands and events worldwide.",
+    "ogImage": "media/images/og.png",
+    "footerTagline": "Projection Mapping & Virtual Reality Experts",
+    "footerBlurb": "We create what you have in mind, by combining technology, manufacturing & design.",
+    "address": "Centre Dedeyan, Dawra, Beirut Lebanon",
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Centre%20Dedeyan%2C%20Dawra%2C%20Beirut%20Lebanon",
+    "phone": "+961 71 049 676",
+    "copyright": "All rights reserved.",
+    "navLinks": [
+      {
+        "label": "Services",
+        "href": "/#services"
+      },
+      {
+        "label": "Work",
+        "href": "/#work"
+      },
+      {
+        "label": "Rental",
+        "href": "/rental"
+      },
+      {
+        "label": "Clients",
+        "href": "/#clients"
+      },
+      {
+        "label": "About",
+        "href": "/#about"
+      },
+      {
+        "label": "Blog",
+        "href": "/blog"
+      },
+      {
+        "label": "Contact",
+        "href": "/#contact"
+      }
+    ],
+    "socialLinks": [
+      {
+        "platform": "Instagram",
+        "url": "https://www.instagram.com/flyingsubmarinelb/"
+      },
+      {
+        "platform": "TikTok",
+        "url": "https://www.tiktok.com/@flyingsubmarinelb"
+      }
+    ],
+    "legalLinks": [],
+    "budgetOptions": [
+      {
+        "label": "$0 - $1000"
+      },
+      {
+        "label": "$1000 - $5000"
+      },
+      {
+        "label": "$5 000 - $10 000"
+      },
+      {
+        "label": "$10 000 - $20 000"
+      },
+      {
+        "label": "$20 000 - $50 000"
+      },
+      {
+        "label": "$50 000 - $100 000"
+      },
+      {
+        "label": "Above $100 000"
+      }
+    ],
+    "stats": [
+      {
+        "value": "230+",
+        "label": "Projects completed"
+      },
+      {
+        "value": "20+",
+        "label": "Countries & more to come"
+      },
+      {
+        "value": "74",
+        "label": "Satisfied clients"
+      }
+    ]
+  },
+  "services": [
+    {
+      "title": "Virtual & Augmented Reality",
+      "description": "We strive to keep your clients at the forefront of immersive experiences, and our services include VR games, 360 virtual tours, 360 car interiors, 360 photography, and virtual reality experiences. We have developed multiple augmented reality solutions, inclusive of one platform based on multiplayer learning which is AR-enabled.",
+      "image": "media/images/services/vr-ar.jpg",
+      "order": 1
+    },
+    {
+      "title": "Holograms",
+      "description": "Disrupt visual communication as we know it with a three-dimensional image formed by the latest technology. Create, display & manage 3D visuals, which resemble holograms floating in mid-air.",
+      "image": "media/images/services/holograms.jpg",
+      "order": 2
+    },
+    {
+      "title": "3D Printing",
+      "description": "With the 3D printing technology, we turn your designs and ideas into prototypes, faster and cheaper than traditional fabrication. We offer small production solutions by 3D printing with various materials such as PLA, ABS, carbon fiber...",
+      "image": "media/images/services/3d-printing.jpg",
+      "order": 3
+    },
+    {
+      "title": "Face Recognition & Tracking",
+      "description": "Wide audience is getting adopted to Face Tracking technology which allows them to change their appearance using filters, trying makeup and even securing their device. This technology can be used by businesses from various different sectors such as security, opticians, cosmetics etc.",
+      "image": "media/images/services/face-tracking.jpg",
+      "order": 4
+    },
+    {
+      "title": "3D & Projection Mapping",
+      "description": "Playing with light and design through projection mapping can convert all surfaces into a canvas and create a jaw-dropping immersive experience for an audience. We use machine vision to aid in profiling objects in three dimensions to map them with our 4K projectors.",
+      "image": "media/images/services/projection-mapping.jpg",
+      "order": 5
+    },
+    {
+      "title": "Laser Engraving & Cutting",
+      "description": "Use our laser engraving services to add that extra professional touch to custom promotional products, personalized gifts for corporate events, or any other creation! We can Laser Cut and Laser Engrave a vast range of materials — our trusted suppliers’ or yours.",
+      "image": "media/images/services/laser-cutting.jpg",
+      "order": 6
+    },
+    {
+      "title": "Robotics & Automation",
+      "description": "Robotics is an interdisciplinary branch of computer science and engineering. Robotics involves design, construction, operation, and use of robots. The goal of robotics is to design machines that can help and assist humans.",
+      "image": "media/images/services/robotics.jpg",
+      "order": 7
+    },
+    {
+      "title": "Laser Show & Mapping",
+      "description": "We have the latest lasers to customize and accommodate your needs for the best laser show. Building mappings, car mappings, games on huge facades — you name it, we do it.",
+      "image": "media/images/services/laser-shows.jpg",
+      "order": 8
+    }
+  ],
+  "clients": [
+    {
+      "name": "Red Bull",
+      "logo": "media/images/clients/client-01.png",
+      "order": 1
+    },
+    {
+      "name": "Puma",
+      "logo": "media/images/clients/client-02.png",
+      "order": 2
+    },
+    {
+      "name": "Jägermeister",
+      "logo": "media/images/clients/client-03.png",
+      "order": 3
+    },
+    {
+      "name": "Toters",
+      "logo": "media/images/clients/client-04.png",
+      "order": 4
+    },
+    {
+      "name": "The Grand Factory",
+      "logo": "media/images/clients/client-05.png",
+      "order": 5
+    },
+    {
+      "name": "SGBL",
+      "logo": "media/images/clients/client-06.png",
+      "order": 6
+    },
+    {
+      "name": "Zaatar w Zeit",
+      "logo": "media/images/clients/client-07.png",
+      "order": 7
+    },
+    {
+      "name": "Picon",
+      "logo": "media/images/clients/client-08.png",
+      "order": 8
+    },
+    {
+      "name": "Johnnie Walker",
+      "logo": "media/images/clients/client-09.png",
+      "order": 9
+    },
+    {
+      "name": "Alfa",
+      "logo": "media/images/clients/client-10.png",
+      "order": 10
+    },
+    {
+      "name": "Bombay Sapphire",
+      "logo": "media/images/clients/client-11.png",
+      "order": 11
+    },
+    {
+      "name": "Faqra Catering",
+      "logo": "media/images/clients/client-12.png",
+      "order": 12
+    },
+    {
+      "name": "Publicis Groupe",
+      "logo": "media/images/clients/client-13.png",
+      "order": 13
+    },
+    {
+      "name": "Hopscotch Middle East",
+      "logo": "media/images/clients/client-14.png",
+      "order": 14
+    },
+    {
+      "name": "Fattal",
+      "logo": "media/images/clients/client-15.png",
+      "order": 15
+    },
+    {
+      "name": "Halter",
+      "logo": "media/images/clients/client-16.png",
+      "order": 16
+    },
+    {
+      "name": "Wicked Lasers",
+      "logo": "media/images/clients/client-17.png",
+      "order": 17
+    },
+    {
+      "name": "Client logo",
+      "logo": "media/images/clients/client-18.png",
+      "order": 18
+    },
+    {
+      "name": "M-Lab Corporation",
+      "logo": "media/images/clients/client-19.png",
+      "order": 19
+    },
+    {
+      "name": "Ollie Daze",
+      "logo": "media/images/clients/client-20.png",
+      "order": 20
+    },
+    {
+      "name": "O'17 Dry Gin",
+      "logo": "media/images/clients/client-21.png",
+      "order": 21
+    },
+    {
+      "name": "Addmind Hospitality",
+      "logo": "media/images/clients/client-22.png",
+      "order": 22
+    },
+    {
+      "name": "Bio-Oil",
+      "logo": "media/images/clients/client-23.png",
+      "order": 23
+    },
+    {
+      "name": "Lorem Ipsum",
+      "logo": "media/images/clients/client-24.png",
+      "order": 24
+    },
+    {
+      "name": "Hybrid",
+      "logo": "media/images/clients/client-25.png",
+      "order": 25
+    },
+    {
+      "name": "609",
+      "logo": "media/images/clients/client-26.png",
+      "order": 26
+    }
+  ],
+  "workItems": [
+    {
+      "title": "Mapped sculpture projection",
+      "video": "videos/work-01.mp4",
+      "poster": "media/posters/work-01.jpg",
+      "order": 1
+    },
+    {
+      "title": "Garden laser & light show",
+      "video": "videos/work-02.mp4",
+      "poster": "media/posters/work-02.jpg",
+      "order": 2
+    },
+    {
+      "title": "AR mirror activation",
+      "video": "videos/work-03.mp4",
+      "poster": "media/posters/work-03.jpg",
+      "order": 3
+    },
+    {
+      "title": "Façade projection mapping",
+      "video": "videos/work-04.mp4",
+      "poster": "media/posters/work-04.jpg",
+      "order": 4
+    },
+    {
+      "title": "Product reveal hologram",
+      "video": "videos/work-05.mp4",
+      "poster": "media/posters/work-05.jpg",
+      "order": 5
+    },
+    {
+      "title": "Flame & laser installation",
+      "video": "videos/work-06.mp4",
+      "poster": "media/posters/work-06.jpg",
+      "order": 6
+    },
+    {
+      "title": "Interactive particle floor",
+      "video": "videos/work-07.mp4",
+      "poster": "media/posters/work-07.jpg",
+      "order": 7
+    },
+    {
+      "title": "Projection-mapped art piece",
+      "video": "videos/work-08.mp4",
+      "poster": "media/posters/work-08.jpg",
+      "order": 8
+    },
+    {
+      "title": "Video-mapped retail boxes",
+      "video": "videos/work-09.mp4",
+      "poster": "media/posters/work-09.jpg",
+      "order": 9
+    },
+    {
+      "title": "Building mapping — nature theme",
+      "video": "videos/work-10.mp4",
+      "poster": "media/posters/work-10.jpg",
+      "order": 10
+    }
+  ],
+  "rentalCategories": [
+    {
+      "name": "LCD Projectors",
+      "slug": "lcd-projectors",
+      "order": 1,
+      "items": [
+        {
+          "name": "DHN DU10K",
+          "image": "media/images/rental/items/dhn-du10k.jpg"
+        },
+        {
+          "name": "OPTOMA S336",
+          "image": "media/images/rental/items/optoma-s336.jpg"
+        },
+        {
+          "name": "VIEWSONIC PS502W",
+          "image": "media/images/rental/items/viewsonic-ps502w.jpg"
+        },
+        {
+          "name": "LG PG60G",
+          "image": "media/images/rental/items/lg-pg60g.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Laser Projectors",
+      "slug": "laser-projectors",
+      "order": 2,
+      "items": [
+        {
+          "name": "LASER CUBE LC-2000",
+          "image": "media/images/rental/items/laser-cube-lc-2000.jpg"
+        }
+      ]
+    },
+    {
+      "name": "VR Headset",
+      "slug": "vr-headset",
+      "order": 3,
+      "items": [
+        {
+          "name": "OCULUS GO",
+          "image": "media/images/rental/items/oculus-go.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Screens & Monitors",
+      "slug": "screens-monitors",
+      "order": 4,
+      "items": [
+        {
+          "name": "40” SCREEN",
+          "image": "media/images/rental/items/40-screen.jpg"
+        },
+        {
+          "name": "65” SCREEN",
+          "image": "media/images/rental/items/65-screen.jpg"
+        },
+        {
+          "name": "85” SCREEN",
+          "image": "media/images/rental/items/85-screen.jpg"
+        },
+        {
+          "name": "PANASONIC XX",
+          "image": "media/images/rental/items/panasonic-xx.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Touch Screens",
+      "slug": "touch-screens",
+      "order": 5,
+      "items": [
+        {
+          "name": "32” TOUCH SCREEN",
+          "image": "media/images/rental/items/32-touch-screen.jpg"
+        },
+        {
+          "name": "VIEWSONIC TD2230",
+          "image": "media/images/rental/items/viewsonic-td2230.jpg"
+        }
+      ]
+    },
+    {
+      "name": "LED Panels",
+      "slug": "led-panels",
+      "order": 6,
+      "items": [
+        {
+          "name": "P3.91",
+          "image": "media/images/rental/items/p3-91.jpg"
+        },
+        {
+          "name": "P4.81",
+          "image": "media/images/rental/items/p4-81.jpg"
+        },
+        {
+          "name": "P1.56",
+          "image": "media/images/rental/items/p1-56.jpg"
+        },
+        {
+          "name": "P10",
+          "image": "media/images/rental/items/p10.jpg"
+        },
+        {
+          "name": "OUTDOOR PANEL",
+          "image": "media/images/rental/items/outdoor-panel.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Computing Power",
+      "slug": "computing-power",
+      "order": 7,
+      "items": [
+        {
+          "name": "MODIO M19",
+          "image": "media/images/rental/items/modio-m19.jpg"
+        },
+        {
+          "name": "HP LAPTOP",
+          "image": "media/images/rental/items/hp-laptop.jpg"
+        },
+        {
+          "name": "DESKTOP-JUOLGSF A320M-52H",
+          "image": "media/images/rental/items/desktop-juolgsf-a320m-52h.jpg"
+        },
+        {
+          "name": "DESKTOP-N3LFFFQ A320M-S2H",
+          "image": "media/images/rental/items/desktop-n3lfffq-a320m-s2h.jpg"
+        },
+        {
+          "name": "DELL THUNDERBOLT DOCK – WD19TBS",
+          "image": "media/images/rental/items/dell-thunderbolt-dock-wd19tbs.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Micro-Controller Boards",
+      "slug": "micro-controller-boards",
+      "order": 8,
+      "items": [
+        {
+          "name": "RASPBERRY PI 3 MODEL B",
+          "image": "media/images/rental/items/raspberry-pi-3-model-b.jpg"
+        },
+        {
+          "name": "RASPBERRY PI 4 MODEL B",
+          "image": "media/images/rental/items/raspberry-pi-4-model-b.jpg"
+        },
+        {
+          "name": "RASPBERRY PI 400",
+          "image": "media/images/rental/items/raspberry-pi-400.jpg"
+        },
+        {
+          "name": "3.5” TFT DISPLAY TOUCH SCREEN FOR RASPBERRY PI",
+          "image": "media/images/rental/items/3-5-tft-display-touch-screen-for-raspberry-pi.jpg"
+        },
+        {
+          "name": "ARDUINO UNO",
+          "image": "media/images/rental/items/arduino-uno.jpg"
+        },
+        {
+          "name": "ARDUINO MEGA 2560 REV3",
+          "image": "media/images/rental/items/arduino-mega-2560-rev3.jpg"
+        },
+        {
+          "name": "LOLIN NODEMCU V3",
+          "image": "media/images/rental/items/lolin-nodemcu-v3.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Controllers & Keyboards",
+      "slug": "controllers-keyboards",
+      "order": 9,
+      "items": [
+        {
+          "name": "AKAI APC40 MKII",
+          "image": "media/images/rental/items/akai-apc40-mkii.jpg"
+        }
+      ]
+    },
+    {
+      "name": "LiDAR Sensors",
+      "slug": "lidar-sensors",
+      "order": 10,
+      "items": [
+        {
+          "name": "YDLIDAR X4",
+          "image": "media/images/rental/items/ydlidar-x4.jpg"
+        },
+        {
+          "name": "YDLIDAR X4PRO",
+          "image": "media/images/rental/items/ydlidar-x4pro.jpg"
+        },
+        {
+          "name": "SLAMTEC A1",
+          "image": "media/images/rental/items/slamtec-a1.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Webcams",
+      "slug": "webcams",
+      "order": 11,
+      "items": [
+        {
+          "name": "LOGITECH BRIO",
+          "image": "media/images/rental/items/logitech-brio.jpg"
+        },
+        {
+          "name": "LOGITECH C615 WEBCAM",
+          "image": "media/images/rental/items/logitech-c615-webcam.jpg"
+        },
+        {
+          "name": "EZCOOL CWC427",
+          "image": "media/images/rental/items/ezcool-cwc427.jpg"
+        },
+        {
+          "name": "ATTOM WEBCAM",
+          "image": "media/images/rental/items/attom-webcam.jpg"
+        },
+        {
+          "name": "XBOX 360 KINECT MOTION SENSOR CAMERA 1414",
+          "image": "media/images/rental/items/xbox-360-kinect-motion-sensor-camera-1414.jpg"
+        },
+        {
+          "name": "KINECT FOR XBOX ONE 1520",
+          "image": "media/images/rental/items/kinect-for-xbox-one-1520.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Cables, Extenders, & Adapters",
+      "slug": "cables-extenders-adapters",
+      "order": 12,
+      "items": [
+        {
+          "name": "HDMI CABLE 1M TO 30M",
+          "image": "media/images/rental/items/hdmi-cable-1m-to-30m.jpg"
+        },
+        {
+          "name": "ETHERNET CABLE",
+          "image": "media/images/rental/items/ethernet-cable.jpg"
+        },
+        {
+          "name": "HDMI TO MINI DP CABLE",
+          "image": "media/images/rental/items/hdmi-to-mini-dp-cable.jpg"
+        },
+        {
+          "name": "USB EXTENDER",
+          "image": "media/images/rental/items/usb-extender.jpg"
+        },
+        {
+          "name": "VGA TO MINI DP CABLE",
+          "image": "media/images/rental/items/vga-to-mini-dp-cable.jpg"
+        },
+        {
+          "name": "USB EXTENDER VIA LAN",
+          "image": "media/images/rental/items/usb-extender-via-lan.jpg"
+        },
+        {
+          "name": "POWER CABLE",
+          "image": "media/images/rental/items/power-cable.jpg"
+        },
+        {
+          "name": "HDMI EXTENDER VIA LAN",
+          "image": "media/images/rental/items/hdmi-extender-via-lan.jpg"
+        },
+        {
+          "name": "60M KVM HDMI EXTENDER",
+          "image": "media/images/rental/items/60m-kvm-hdmi-extender.jpg"
+        },
+        {
+          "name": "60M HDMI EXTENDER",
+          "image": "media/images/rental/items/60m-hdmi-extender.jpg"
+        },
+        {
+          "name": "200M DYNAMIC HDMI EXTENDER",
+          "image": "media/images/rental/items/200m-dynamic-hdmi-extender.jpg"
+        },
+        {
+          "name": "HDMI TO DP ADAPTER",
+          "image": "media/images/rental/items/hdmi-to-dp-adapter.jpg"
+        },
+        {
+          "name": "HDMI RIGHT ANGLE ADAPTER",
+          "image": "media/images/rental/items/hdmi-right-angle-adapter.jpg"
+        },
+        {
+          "name": "VGA TO MINI DP ADAPTER",
+          "image": "media/images/rental/items/vga-to-mini-dp-adapter.jpg"
+        },
+        {
+          "name": "LAN TO USB C ADAPTER",
+          "image": "media/images/rental/items/lan-to-usb-c-adapter.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Electronic Gadgets",
+      "slug": "electronic-gadgets",
+      "order": 13,
+      "items": [
+        {
+          "name": "FLIPPER ZERO",
+          "image": "media/images/rental/items/flipper-zero.jpg"
+        },
+        {
+          "name": "LTE 4G 5G PORTABLE WIFI ROUTER",
+          "image": "media/images/rental/items/lte-4g-5g-portable-wifi-router.jpg"
+        },
+        {
+          "name": "LASER METER PRESCOTT",
+          "image": "media/images/rental/items/laser-meter-prescott.jpg"
+        },
+        {
+          "name": "R400 LASER REMOTE LOGITECH",
+          "image": "media/images/rental/items/r400-laser-remote-logitech.jpg"
+        },
+        {
+          "name": "WEIERWEI VHF/UHF TRANSCEIVER VEV-3288S",
+          "image": "media/images/rental/items/weierwei-vhf-uhf-transceiver-vev-3288s.jpg"
+        },
+        {
+          "name": "HDMI CABLE TESTER",
+          "image": "media/images/rental/items/hdmi-cable-tester.jpg"
+        },
+        {
+          "name": "LAN CABLE TESTER",
+          "image": "media/images/rental/items/lan-cable-tester.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Fabrication Costs",
+      "slug": "fabrication-costs",
+      "order": 14,
+      "items": [
+        {
+          "name": "3D PRINTING",
+          "image": "media/images/rental/items/3d-printing.jpg"
+        },
+        {
+          "name": "LASER CUTTING",
+          "image": "media/images/rental/items/laser-cutting.jpg"
+        },
+        {
+          "name": "CNC",
+          "image": "media/images/rental/items/cnc.jpg"
+        },
+        {
+          "name": "PLASMA CUTTING",
+          "image": "media/images/rental/items/plasma-cutting.jpg"
+        },
+        {
+          "name": "ELECTROPLATING",
+          "image": "media/images/rental/items/electroplating.jpg"
+        },
+        {
+          "name": "FOAM SCULPTING",
+          "image": "media/images/rental/items/foam-sculpting.jpg"
+        },
+        {
+          "name": "PCB DESIGN AND FABRICATION",
+          "image": "media/images/rental/items/pcb-design-and-fabrication.jpg"
+        },
+        {
+          "name": "ROBOTICS: SOFTWARE & HARDWARE",
+          "image": "media/images/rental/items/robotics-software-hardware.jpg"
+        },
+        {
+          "name": "METALLIC SIGNS",
+          "image": "media/images/rental/items/metallic-signs.jpg"
+        },
+        {
+          "name": "NEON SIGNS",
+          "image": "media/images/rental/items/neon-signs.jpg"
+        },
+        {
+          "name": "LIGHT BOX SIGNS",
+          "image": "media/images/rental/items/light-box-signs.jpg"
+        },
+        {
+          "name": "CUSTOM SIGNS",
+          "image": "media/images/rental/items/custom-signs.jpg"
+        },
+        {
+          "name": "PRINTING SERVICES",
+          "image": "media/images/rental/items/printing-services.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Software Rental & Operation",
+      "slug": "software-rental-operation",
+      "order": 15,
+      "items": [
+        {
+          "name": "AVOLITES",
+          "image": "media/images/rental/items/avolites.jpg"
+        },
+        {
+          "name": "MADMAPPER",
+          "image": "media/images/rental/items/madmapper.jpg"
+        },
+        {
+          "name": "SUNLITE",
+          "image": "media/images/rental/items/sunlite.jpg"
+        },
+        {
+          "name": "RESOLUME ARENA",
+          "image": "media/images/rental/items/resolume-arena.jpg"
+        },
+        {
+          "name": "TOUCHDESIGNER",
+          "image": "media/images/rental/items/touchdesigner.jpg"
+        }
+      ]
+    },
+    {
+      "name": "Ready-Made Installations",
+      "slug": "ready-made-installations",
+      "order": 16,
+      "items": [
+        {
+          "name": "BAMBOO ARCHES LIGHT ENTRANCE",
+          "image": "media/images/rental/items/bamboo-arches-light-entrance.jpg"
+        },
+        {
+          "name": "LIFE SIZED CLAW MACHINE",
+          "image": "media/images/rental/items/life-sized-claw-machine.jpg"
+        },
+        {
+          "name": "VORTEX TUNNEL",
+          "image": "media/images/rental/items/vortex-tunnel.jpg"
+        },
+        {
+          "name": "LIVE DRAWING AQUARIUM",
+          "image": "media/images/rental/items/live-drawing-aquarium.jpg"
+        },
+        {
+          "name": "VR DIVING EXPERIENCE",
+          "image": "media/images/rental/items/vr-diving-experience.jpg"
+        },
+        {
+          "name": "LIVE PORTAL BOOTH",
+          "image": "media/images/rental/items/live-portal-booth.jpg"
+        }
+      ]
+    }
+  ],
+  "blogCategories": [
+    {
+      "name": "Interactive Screen",
+      "slug": "interactive-screen"
+    },
+    {
+      "name": "AR Experiences",
+      "slug": "ar-experiences"
+    },
+    {
+      "name": "Event Technology",
+      "slug": "event-technology"
+    },
+    {
+      "name": "Projection Mapping",
+      "slug": "projection-mapping"
+    }
+  ],
+  "posts": [
+    {
+      "slug": "interactive-walls-floors-tunnels",
+      "title": "Interactive walls, floors & tunnels: Engage your guests like never before",
+      "excerpt": "How motion-reactive projection turns walls, floors and tunnels into playable spaces — applications, how it works, and what it costs.",
+      "publishedDate": "2026-07-15",
+      "cover": "media/images/blog/interactive-walls.jpg",
+      "coverAlt": "Guests walking across an interactive floor of golden particles",
+      "category": "Interactive Screen",
+      "tags": [
+        "INTERACTIVE WALL",
+        "IMMERSIVE EXPERIENCES"
+      ],
+      "relatedPosts": [
+        "ar-mirrors-for-events",
+        "projection-mapping-for-events"
+      ],
+      "inlineImages": [
+        "media/images/blog/interactive-walls-1.jpg",
+        "media/images/blog/interactive-walls-2.jpg",
+        "media/images/blog/interactive-walls-3.jpg"
+      ],
+      "body": "## What Are Interactive Installations?\n\nInteractive walls, floors and tunnels use motion detection and projection\nmapping to respond to guests' movements. Walking through a tunnel, stepping\non a floor, or touching a wall can trigger animations, characters, or\neffects.\n\n![Guests interacting with a motion-reactive installation](@@media:media/images/blog/interactive-walls-1.jpg@@)\n\n## Applications for Brands and Private Clients\n\nInteractive installations captivate audiences, increase engagement, and\ncreate shareable content for social media.\n\n### Weddings and Private Parties\n\nFrom animated floors that react to dancing guests to walls where characters\nbow or wave, interactive installations make events unforgettable.\n\n## Case Study: NYX / AR Mirror / Interactive Wall\n\nAt the NYX activation, interactive walls responded to guest movements with\ncharacters that bowed back. These installations delighted attendees and\nproduced highly shareable moments.\n\n![The NYX activation's interactive wall in action](@@media:media/images/blog/interactive-walls-2.jpg@@)\n\n## How They Work\n\n1. Motion sensors detect movement\n2. Real-time projection or digital display reacts\n3. Custom animations or characters trigger interactions\n4. Staff monitors the installation during the event\n\n## Pricing\n\nPrices vary by size, complexity, and number of interactive elements. Small\nprivate setups start around $2,500; large corporate activations can reach\n$50,000+.\n\n![A large-scale interactive floor installation](@@media:media/images/blog/interactive-walls-3.jpg@@)\n\n## Why Choose Flying Submarine?\n\nWe create tailor-made interactive experiences worldwide, using cutting-edge\ntechnology and creative design to leave a lasting impression.\n\n[Bring Interactive Installations to your event.](/#contact)"
+    },
+    {
+      "slug": "ar-mirrors-for-events",
+      "title": "AR Mirrors: Transform Your Event into an Interactive Experience",
+      "excerpt": "How AR mirrors turn reflections into interactive experiences for brands, weddings and private parties — features, setup, and pricing.",
+      "publishedDate": "2026-07-02",
+      "cover": "media/images/blog/ar-mirrors.jpg",
+      "coverAlt": "A guest interacting with an augmented-reality mirror",
+      "category": "AR Experiences",
+      "tags": [
+        "AR MIRRORS",
+        "IMMERSIVE EXPERIENCES"
+      ],
+      "relatedPosts": [
+        "interactive-walls-floors-tunnels",
+        "holograms-for-events"
+      ],
+      "inlineImages": [
+        "media/images/blog/ar-mirrors-1.jpg",
+        "media/images/blog/ar-mirrors-2.jpg",
+        "media/images/blog/ar-mirrors-3.jpg"
+      ],
+      "body": "## What is an AR Mirror?\n\nAR (Augmented Reality) mirrors use real-time image processing and\nprojection to create interactive reflections. Guests can try on virtual\noutfits, masks, or accessories, and interact with characters and visuals\nthat respond to their movements. AR mirror experiences make events playful,\nimmersive, and highly shareable.\n\n![An AR mirror reacting to a guest in real time](@@media:media/images/blog/ar-mirrors-1.jpg@@)\n\n## Why AR Mirrors Work for Events\n\n### For Brands\n\nAR mirrors are ideal for brand activations, product launches and\nexhibitions. They engage audiences directly, encourage social sharing, and\nleave a lasting impression on attendees. Interactive AR mirrors turn\nordinary events into immersive experiences that amplify brand visibility.\n\n### For Weddings & Private Parties\n\nGuests can transform their reflection into playful avatars, try themed\nlooks, or interact with virtual characters. This adds a fun and\nunforgettable element to private events, making every moment memorable and\nshareable.\n\n### Interactive Features\n\n- Real-time reflections with AR effects\n- Virtual try-ons (makeup, outfits, accessories)\n- Characters that react to guests' movements\n- Social media sharing options\n\n## Case Study: NYX x Bridgerton Event\n\nAt the NYX Bridgerton activation, guests experienced the AR mirror where\ncharacters responded and bowed back when approached. This interactive\nmoment created shareable content, increased engagement, and delighted\nattendees, demonstrating the power of immersive AR technology.\n\n![The NYX x Bridgerton AR mirror activation](@@media:media/images/blog/ar-mirrors-2.jpg@@)\n\n## How AR Mirrors Are Set Up\n\n1. Hardware setup (mirror, cameras, sensors)\n2. Software configuration for AR effects\n3. Calibration for real-time interaction\n4. Staff monitoring during the event\n\n![Behind the scenes of an AR mirror setup](@@media:media/images/blog/ar-mirrors-3.jpg@@)\n\n## Pricing\n\nAR mirror installations vary based on event duration, interactivity, and\nsize. Packages start from $2,500 for private events and scale for large\ncorporate activations. Custom features and multi-mirror setups may increase\ncosts.\n\n## Why Choose Flying Submarine\n\nFlying Submarine specializes in immersive AR mirror experiences for brands\nand private clients worldwide. We combine technology, creativity, and\nflawless execution to make every event interactive, memorable, and highly\nshareable.\n\n[Book Your AR Mirror Experience today!](/#contact)"
+    },
+    {
+      "slug": "holograms-for-events",
+      "title": "Holograms for Events: Immersive 3D Experience for Brands & Clients",
+      "excerpt": "What holograms are, why they work for every type of event, how they are created, a real case study, and pricing for hologram installations.",
+      "publishedDate": "2026-06-10",
+      "cover": "media/images/blog/holograms-events.jpg",
+      "coverAlt": "A wedding hall lit with floating holographic butterflies",
+      "category": "Event Technology",
+      "tags": [
+        "HOLOGRAMS",
+        "EVENT TECHNOLOGY"
+      ],
+      "relatedPosts": [
+        "projection-mapping-for-events",
+        "ar-mirrors-for-events"
+      ],
+      "inlineImages": [
+        "media/images/blog/holograms-1.jpg",
+        "media/images/blog/holograms-2.jpg",
+        "media/images/blog/holograms-3.jpg"
+      ],
+      "body": "## What Are Holograms?\n\nHolograms are 3D projections that appear to float in mid-air, creating\nlifelike visuals without screens. They can showcase products, characters,\nor interactive animations that captivate audiences at corporate\nactivations, concerts, fashion shows, and private celebrations like\nweddings or parties. 3D hologram experiences transform any event into an\nimmersive and shareable moment.\n\n![A holographic display floating in mid-air](@@media:media/images/blog/holograms-1.jpg@@)\n\n## Why Holograms Work for Every Type of Event\n\n### Unforgettable Experiences\n\nHolograms deliver jaw-dropping moments that leave guests amazed.\nInteractive hologram experiences create lasting memories, making your\ncorporate event, wedding, or private party truly stand out.\n\n### Flexible for Brands and Private Events\n\nFor brands, holograms are perfect for product launches, experiential\nmarketing, and conferences. For weddings or private parties, they can\ndisplay personalized animations, interactive characters, or custom\nmessages, giving each event a unique, shareable touch.\n\n### Highly Shareable Content\n\nHolographic moments are ideal for photos and social media. Whether it's a\ncorporate activation or private celebration, guests naturally share these\nexperiences online, amplifying your brand reach.\n\n## Popular Hologram Applications\n\n- Corporate activations and conferences\n- Product launches and brand activations\n- Concerts and live performances\n- Fashion shows and exhibitions\n- Weddings and private parties\n- Retail and mall experiences\n\n![Holographic content at a live event](@@media:media/images/blog/holograms-2.jpg@@)\n\n## How Holograms Are Created\n\nCreating a hologram involves 3D content design, projection technology, and\nprecise calibration. Multiple projectors and holographic software combine\nto create realistic visuals that interact with the environment.\n\nStep-by-step process:\n\n1. Concept and creative design\n2. 3D modeling and content creation\n3. Equipment setup with projectors or holographic displays\n4. Calibration and alignment\n5. Live operation during the event\n\n## Case Study: IQOS x Seletti Event\n\nAt a recent IQOS x Seletti collaboration launch, Flying Submarine created a\nholographic installation showcasing the new limited-edition IQOS device in\na fully immersive 3D format. The hologram presented the product floating\nmid-air, rotating dynamically, and highlighting the artistic design details\ninspired by Seletti's signature aesthetic. Guests were able to experience\nthe product from every angle through a visually striking holographic\ndisplay that blended technology, art, and innovation. The installation\nelevated the launch event, created a premium brand moment, and generated\nhighly shareable content across social media.\n\n![The IQOS x Seletti holographic installation](@@media:media/images/blog/holograms-3.jpg@@)\n\n## Pricing for Hologram Installations\n\nHologram projects vary based on complexity, number of projectors, and event\nsize. For small private events, packages start from $2,500, while\nlarge-scale corporate installations range from $15,000 to $50,000+.\nCustomization, interactive features, and advanced content design may\nincrease costs.\n\n## Why Choose Flying Submarine\n\nFlying Submarine specializes in immersive holographic experiences for\nbrands and private clients worldwide. From concept to execution, we bring\nimagination to life with cutting-edge hologram technology and creative\nstorytelling. Whether it's a corporate event, wedding, or private party, we\ntransform ordinary moments into unforgettable 3D experiences.\n\n[Contact Flying Submarine today!](/#contact)"
+    },
+    {
+      "slug": "projection-mapping-for-events",
+      "title": "Projection Mapping for Events: Guide for Brands, Agencies & Event Planners",
+      "excerpt": "What projection mapping is, why it works so well for events, popular uses worldwide, how it works step by step, and global pricing ranges.",
+      "publishedDate": "2026-05-20",
+      "cover": "media/images/blog/projection-mapping-events.jpg",
+      "coverAlt": "A sculpture covered in colorful projection-mapped patterns",
+      "category": "Projection Mapping",
+      "tags": [
+        "PROJECTION MAPPING",
+        "IMMERSIVE EXPERIENCES",
+        "EVENT TECHNOLOGY"
+      ],
+      "relatedPosts": [
+        "holograms-for-events",
+        "interactive-walls-floors-tunnels"
+      ],
+      "inlineImages": [
+        "media/images/blog/projection-mapping-1.jpg",
+        "media/images/blog/projection-mapping-2.jpg"
+      ],
+      "body": "## What Is Projection Mapping?\n\nProjection mapping is a visual technique that turns any surface into a\ndigital canvas. Unlike traditional screens, it maps visuals onto:\n\n- Buildings, facades, and stages\n- Booths or exhibition stands\n- Decor pieces, wedding entrances, and dance floors\n- Floors, ceilings, walls, and 3D objects\n\nUsing multiple projectors, custom content, and precise calibration, visuals\nwrap perfectly around the structure, creating illusions of movement, depth,\nand texture, transforming spaces into fully immersive storytelling\nenvironments.\n\n![Projection mapping wrapping a three-dimensional object](@@media:media/images/blog/projection-mapping-1.jpg@@)\n\n## Why Projection Mapping Works So Well for Events\n\n### 1. Unmatched WOW Factor\n\nSurfaces come alive with animations, textures, and cinematic effects,\ncreating a dramatic impact impossible with LED screens.\n\n### 2. Fully Customisable Visuals\n\nAnimations, colors, and motion are completely tailored to the brand or\nevent theme.\n\n### 3. High Shareability\n\nProjection mapping moments are attention-grabbing and highly shareable. For\nbrands, they boost visibility on social media, while for weddings or\npersonal celebrations, they create unforgettable experiences that guests\nwill talk about and share for years.\n\n### 4. Perfect for Any Type of Event\n\n- Corporate conferences\n- Product launches\n- Weddings\n- Festivals and fashion shows\n- Exhibitions and trade stands\n- Mall activations and concerts\n\n### 5. Works Indoors and Outdoors\n\nFlexible for both intimate indoor venues and large outdoor façades.\n\n## Popular Uses of Projection Mapping Worldwide\n\n- **Brand Activations & Product Launches** — Reveal products with\n  interactive effects and animations.\n- **Immersive Rooms** — 270° or 360° environments for experiential\n  marketing.\n- **Weddings & Special Occasions** — Bridal entrances, dance floors, or\n  stage backdrops transformed into cinematic experiences.\n- **Architectural Projection Mapping** — Large-scale projections on\n  buildings for festivals or celebrations.\n- **Retail & Mall Experiences** — Interactive installations that attract\n  foot traffic instantly.\n\n![Large-scale architectural projection mapping](@@media:media/images/blog/projection-mapping-2.jpg@@)\n\n## How Projection Mapping Works: Step-by-Step\n\n1. **Concept Development** — Define theme, story, and creative direction.\n2. **3D Scanning & Modeling** — Build accurate digital models of the target\n   surface.\n3. **Content Creation** — Design animations, motion graphics, textures, and\n   brand elements.\n4. **Equipment Setup** — Install multiple high-lumen projectors based on\n   scale.\n5. **Calibration (Mapping)** — Align visuals precisely with the surface.\n6. **Live Operation** — Ensure seamless playback, timing, and transitions\n   during the event.\n\n## Projection Mapping Pricing: Global Ranges\n\n- Small installations: $2,500 – $10,000\n- Medium event setups: $10,000 – $25,000\n- Large immersive rooms or full spaces: $25,000 – $100,000+\n\nCosts depend on animation complexity, equipment, location, and technical\ncrew.\n\n## Why Choose Projection Mapping Over LED Screens?\n\n- Creates flowing, dynamic motion across architecture\n- Offers custom storytelling and depth illusions\n- Elegant, cinematic aesthetic without bulky screens\n- Large-scale coverage for buildings, stages, or interiors\n\n## Conclusion\n\nProjection mapping is a global standard for unforgettable event\nexperiences. From corporate activations to weddings, it transforms spaces\ninto cinematic storytelling environments.\n\n[Start your projection mapping project.](/#contact)"
+    }
+  ],
+  "homePage": {
+    "heroEyebrow": "Creative technology studio — Beirut",
+    "heroHeadlineLine1": "Video Mapping",
+    "heroHeadlineAccent": "&",
+    "heroHeadlineLine2": "VR/AR Experts",
+    "heroIntro": "We create what you have in mind, by combining technology, manufacturing & design.",
+    "heroBackground": "media/images/hero/hero-bg.jpg",
+    "heroBackgroundAlt": "",
+    "scrollCueLabel": "Scroll down",
+    "scrollCueTarget": "#services",
+    "servicesHeading": {
+      "eyebrow": "Our services",
+      "title": "Services"
+    },
+    "whatWeDoHeading": {
+      "eyebrow": "Flying Submarine",
+      "title": "What we do"
+    },
+    "whatWeDoBody": "We offer integrated software & custom-built hardware solutions to meet your needs.\n\nOur installations can be customized to any size, and can be easily installed at your chosen location with just a simple plug-and-play setup. Our services are designed to enhance your brand engagement and we are equipped to handle even the most complex or simple inventions.",
+    "whatWeDoFootnote": "Beirut → worldwide",
+    "workHeading": {
+      "eyebrow": "Selected projects",
+      "title": "Our work"
+    },
+    "workIntro": "→ Customize, adapt & evolve in our innovation Hub.\n\n→ Anything is possible. We create everything, from the design to the actual product.",
+    "workCtaLabel": "Start a new project",
+    "workCtaHref": "/#contact",
+    "rentalTeaserHeading": {
+      "eyebrow": "Rental",
+      "title": "Rent our equipment"
+    },
+    "rentalTeaserBody": "Discover our rental catalogue with a large selection of projectors, screens, monitors, touchscreens and webcams.",
+    "rentalTeaserCtaLabel": "Rental catalogue →",
+    "rentalTeaserCtaHref": "/rental",
+    "rentalTeaserImage": "media/images/rental/rental-teaser.jpg",
+    "rentalTeaserImageAlt": "Vortex tunnel — one of our ready-made rental installations",
+    "blogHeading": {
+      "eyebrow": "Blog posts",
+      "title": "Our latest blog post"
+    },
+    "blogAllPostsLabel": "All posts →",
+    "clientsHeading": {
+      "eyebrow": "Clients & partners",
+      "title": "People we got the chance to work with"
+    },
+    "aboutHeading": {
+      "eyebrow": "Since 2019",
+      "title": "About us"
+    },
+    "aboutBody": "Flying Submarine was founded in 2019 by a team of designers, developers, and skilled workers to meet the demands of a rapidly evolving world. As digital technology experts, we specialize in creating innovative and unique experiences, from design and prototyping to the final product. We don’t shy away from challenges and embrace new frontiers, as we bring imaginations to life.\n\nOur bold approach and commitment to excellence make us the go-to partner for both personal and business projects. At Flying Submarine, we offer a one-of-a-kind experience by incorporating cutting-edge technology into every project.\n\nSo whether it’s a personal project or a business venture, let us help you bring your ideas to life without any limits.",
+    "contactHeading": {
+      "eyebrow": "Contact",
+      "title": "We reply within a day"
+    },
+    "contactSubmitLabel": "Contact now",
+    "contactSuccessMessage": "Thanks — your message is with us. We reply within a day.",
+    "contactErrorMessage": "Something went wrong sending your message. Please try again, or call us on the number in the footer."
+  },
+  "rentalPage": {
+    "heading": {
+      "eyebrow": "Rental",
+      "title": "Rent our equipment"
+    },
+    "ctaHeading": {
+      "eyebrow": "Availability & pricing",
+      "title": "Tell us about your event"
+    },
+    "ctaBody": "Rates depend on dates and duration — get in touch and we'll send you a quote the same day.",
+    "ctaPrimaryLabel": "Request a quote",
+    "ctaPrimaryHref": "/#contact",
+    "seo": {
+      "metaTitle": "Rent Our Equipment",
+      "metaDescription": "Rent projectors, screens, LED panels, touchscreens, computing power, sensors and ready-made installations in Lebanon — professional AV equipment with support from the Flying Submarine team."
+    }
+  },
+  "blogPage": {
+    "heading": {
+      "eyebrow": "Blog",
+      "title": "Blog posts"
+    },
+    "seo": {
+      "metaTitle": "Blog",
+      "metaDescription": "Stories and ideas from the Flying Submarine studio: projection mapping, VR/AR, interactive installations and creative technology."
+    }
+  },
+  "notFoundPage": {
+    "title": "404",
+    "body": "This page doesn't exist — it may have been moved, or the address has a typo.",
+    "ctaLabel": "Back to home",
+    "ctaHref": "/"
+  }
+}

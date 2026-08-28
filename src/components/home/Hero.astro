@@ -2,19 +2,25 @@
 // =====================================================================
 // HERO — the full-screen opening section: big headline over a dark
 // background image, with the animated scroll indicator at the bottom.
-// The headline text is right here; the background image is imported
-// from src/assets/images/hero/.
+// The headline, intro and background image all come from the "Home
+// page" single type in the CMS.
 // =====================================================================
 import { Image } from 'astro:assets';
 import CodeDigits from '../CodeDigits.astro';
-import heroBg from '../../assets/images/hero/hero-bg.jpg';
+import { getHomePage } from '../../lib/content';
+import { requireImage } from '../../lib/strapi';
+
+const home = await getHomePage();
+const background = requireImage(home.heroBackground, 'the hero background', home.heroBackgroundAlt ?? '');
 ---
 
 <section class="relative flex min-h-svh items-center overflow-hidden">
   <!-- Background image, darkened so the text stays readable -->
   <Image
-    src={heroBg}
+    src={background.src}
     alt=""
+    width={background.width}
+    height={background.height}
     widths={[768, 1280, 1920, 2400]}
     sizes="100vw"
     loading="eager"
@@ -25,35 +31,60 @@ import heroBg from '../../assets/images/hero/hero-bg.jpg';
 
   <!-- Headline -->
   <div class="relative mx-auto w-full max-w-7xl px-5 md:px-8">
-    <p class="flex items-center gap-3 font-mono text-xs tracking-[0.35em] text-accent uppercase" data-reveal>
-      <span>Creative technology studio — Beirut</span>
-      <CodeDigits length={6} />
-    </p>
+    {
+      home.heroEyebrow && (
+        <p
+          class="flex items-center gap-3 font-mono text-xs tracking-[0.35em] text-accent uppercase"
+          data-reveal
+        >
+          <span>{home.heroEyebrow}</span>
+          <CodeDigits length={6} />
+        </p>
+      )
+    }
 
     <h1
       class="mt-6 font-display text-5xl leading-[0.95] font-bold tracking-tight uppercase sm:text-6xl md:text-7xl lg:text-8xl"
       data-reveal
       style="--reveal-delay: 120ms"
     >
-      Video Mapping<br />
-      <span class="text-accent">&amp;</span> VR/AR Experts
+      {home.heroHeadlineLine1}
+      {
+        home.heroHeadlineLine2 && (
+          <>
+            <br />
+            {home.heroHeadlineAccent && <span class="text-accent">{home.heroHeadlineAccent}</span>}
+            {home.heroHeadlineAccent ? ' ' : ''}
+            {home.heroHeadlineLine2}
+          </>
+        )
+      }
     </h1>
 
-    <p class="mt-8 max-w-xl text-base text-fog md:text-lg" data-reveal style="--reveal-delay: 240ms">
-      We create what you have in mind, by combining technology,
-      manufacturing &amp; design.
-    </p>
+    {
+      home.heroIntro && (
+        <p class="mt-8 max-w-xl text-base text-fog md:text-lg" data-reveal style="--reveal-delay: 240ms">
+          {home.heroIntro}
+        </p>
+      )
+    }
   </div>
 
   <!-- Scroll indicator -->
-  <a
-    href="#services"
-    class="group absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2"
-    aria-label="Scroll down to our services"
-  >
-    <span class="font-mono text-[10px] tracking-[0.35em] text-fog uppercase group-hover:text-accent">Scroll down</span>
-    <span class="scroll-line block h-10 w-px bg-fog/50 group-hover:bg-accent"></span>
-  </a>
+  {
+    home.scrollCueLabel && (
+      <a
+        href={home.scrollCueTarget ?? '#services'}
+        class="group absolute bottom-8 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2"
+        aria-label={`Scroll down to ${home.servicesHeading.title.toLowerCase()}`}
+      >
+        <span class="font-mono text-[10px] tracking-[0.35em] text-fog uppercase group-hover:text-accent">
+          {home.scrollCueLabel}
+        </span>
+        <span class="scroll-line block h-10 w-px bg-fog/50 group-hover:bg-accent" />
+      </a>
+    )
+  }
 </section>
 
 <style>

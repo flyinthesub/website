@@ -1,24 +1,26 @@
 ---
 // =====================================================================
 // SECTION HEADING — the shared heading treatment used at the top of
-// every home-page section: a small mono "eyebrow" label with decorative
-// code digits, then a big bold display title.
+// every section: a small mono "eyebrow" label with decorative code
+// digits, then a big bold display title.
 //
-// Usage:
-//   <SectionHeading eyebrow="Our work" title="Selected projects" />
+// The words come from the CMS. Every page singleton stores them as a
+// "Section heading" component (eyebrow + title), which you pass straight
+// through:
+//   <SectionHeading heading={home.servicesHeading} />
 // =====================================================================
 import CodeDigits from './CodeDigits.astro';
 
 interface Props {
-  /** Small uppercase label above the title. */
-  eyebrow: string;
-  /** The big heading text. */
-  title: string;
+  /** An eyebrow + title pair straight from the CMS. */
+  heading: { eyebrow: string; title: string };
   /** Center the heading instead of left-aligning it. */
   center?: boolean;
+  /** Render the title as the page's <h1> instead of an <h2>. */
+  as?: 'h1' | 'h2';
 }
 
-const { eyebrow, title, center = false } = Astro.props;
+const { heading, center = false, as: Tag = 'h2' } = Astro.props;
 ---
 
 <div class:list={['max-w-3xl', center && 'mx-auto text-center']} data-reveal>
@@ -28,10 +30,10 @@ const { eyebrow, title, center = false } = Astro.props;
       center && 'justify-center',
     ]}
   >
-    <span>{eyebrow}</span>
+    <span>{heading.eyebrow}</span>
     <CodeDigits length={4} />
   </p>
-  <h2 class="mt-4 font-display text-3xl font-bold tracking-tight text-balance uppercase sm:text-4xl md:text-5xl">
-    {title}
-  </h2>
+  <Tag class="mt-4 font-display text-3xl font-bold tracking-tight text-balance uppercase sm:text-4xl md:text-5xl">
+    {heading.title}
+  </Tag>
 </div>

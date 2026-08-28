@@ -1,23 +1,36 @@
 ---
 // =====================================================================
 // 404 PAGE — shown when a visitor hits an address that doesn't exist.
+// The wording comes from the "404 page" single type in the CMS.
 // =====================================================================
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CodeDigits from '../components/CodeDigits.astro';
+import { getGlobal, getNotFoundPage } from '../lib/content';
+
+const page = await getNotFoundPage();
+const site = await getGlobal();
 ---
 
-<BaseLayout title="Page not found — Flying Submarine">
+<BaseLayout title={`Page not found — ${site.siteName}`}>
   <section class="flex min-h-svh flex-col items-center justify-center gap-6 px-5 text-center">
     <CodeDigits length={12} />
-    <h1 class="font-display text-7xl font-bold tracking-tight text-accent md:text-9xl">404</h1>
-    <p class="max-w-md text-fog">
-      This page doesn't exist — it may have been moved, or the address has a typo.
-    </p>
-    <a
-      href="/"
-      class="mt-4 rounded-md bg-accent px-8 py-3 font-display font-bold tracking-wide text-ink uppercase transition-opacity hover:opacity-85"
-    >
-      Back to home
-    </a>
+    <h1 class="font-display text-7xl font-bold tracking-tight text-accent md:text-9xl">
+      {page.title}
+    </h1>
+    {
+      page.bodyHtml && (
+        <div class="max-w-md text-fog [&_a]:text-accent" set:html={page.bodyHtml} />
+      )
+    }
+    {
+      page.ctaLabel && (
+        <a
+          href={page.ctaHref ?? '/'}
+          class="mt-4 rounded-md bg-accent px-8 py-3 font-display font-bold tracking-wide text-ink uppercase transition-opacity hover:opacity-85"
+        >
+          {page.ctaLabel}
+        </a>
+      )
+    }
   </section>
 </BaseLayout>

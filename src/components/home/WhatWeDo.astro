@@ -1,33 +1,34 @@
 ---
 // =====================================================================
 // WHAT WE DO — the studio introduction section.
-// The text lives right here — edit the paragraphs below.
-// Copy matches the original site's "What we do" section
-// (see reference/copy.md).
+// Heading, body text and the little footnote all live on the "Home
+// page" single type in the CMS. The body is a markdown field, so bold
+// text, links and lists work.
 // =====================================================================
 import SectionHeading from '../SectionHeading.astro';
 import CodeDigits from '../CodeDigits.astro';
+import { getHomePage } from '../../lib/content';
+
+const home = await getHomePage();
 ---
 
 <section class="border-y border-line bg-ink-deep">
   <div class="mx-auto grid max-w-7xl gap-12 px-5 py-24 md:grid-cols-2 md:px-8 md:py-32">
-    <SectionHeading eyebrow="Flying Submarine" title="What we do" />
+    <SectionHeading heading={home.whatWeDoHeading} />
 
-    <div class="space-y-5 text-base leading-relaxed text-fog md:text-lg" data-reveal style="--reveal-delay: 150ms">
-      <p>
-        We offer integrated software &amp; custom-built hardware solutions to
-        meet your needs.
-      </p>
-      <p>
-        Our installations can be customized to any size, and can be easily
-        installed at your chosen location with just a simple plug-and-play
-        setup. Our services are designed to enhance your brand engagement and
-        we are equipped to handle even the most complex or simple inventions.
-      </p>
-      <p class="flex items-center gap-3 font-mono text-xs tracking-[0.3em] text-accent uppercase">
-        <span>Beirut → worldwide</span>
-        <CodeDigits length={8} />
-      </p>
+    <div data-reveal style="--reveal-delay: 150ms">
+      <div
+        class="space-y-5 text-base leading-relaxed text-fog md:text-lg [&_a]:text-accent [&_strong]:text-snow"
+        set:html={home.whatWeDoBodyHtml}
+      />
+      {
+        home.whatWeDoFootnote && (
+          <p class="mt-5 flex items-center gap-3 font-mono text-xs tracking-[0.3em] text-accent uppercase">
+            <span>{home.whatWeDoFootnote}</span>
+            <CodeDigits length={8} />
+          </p>
+        )
+      }
     </div>
   </div>
 </section>

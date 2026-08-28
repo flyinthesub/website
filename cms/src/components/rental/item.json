@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_rental_items",
+  "info": {
+    "displayName": "Rental item",
+    "icon": "archive"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ],
+      "required": true
+    }
+  }
+}

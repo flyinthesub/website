@@ -1,0 +1,25 @@
+---
+// =====================================================================
+// TAG LIST — the small uppercase tags a blog post carries.
+// Tags are separate from the post's single Category: a post has one
+// category (used as its label) and any number of tags.
+// =====================================================================
+interface Props {
+  tags: { label: string }[];
+  class?: string;
+}
+
+const { tags, class: className } = Astro.props;
+---
+
+{
+  tags.length > 0 && (
+    <ul class:list={['flex flex-wrap gap-2', className]}>
+      {tags.map((tag) => (
+        <li class="rounded-full border border-line px-3 py-1 font-mono text-[10px] tracking-[0.2em] text-fog uppercase">
+          {tag.label}
+        </li>
+      ))}
+    </ul>
+  )
+}

@@ -19,6 +19,18 @@ reference/html/
 reference/screenshots/
 reference/original-assets/
 
+# --- Media copied out of the CMS at build time -----------------------
+# Work-carousel videos and blog-body images are downloaded from Strapi by
+# the content loader (see src/lib/media-cache.ts). The originals live in
+# the CMS media library; these are just a local build cache.
+public/videos/
+public/blog-media/
+
+# Environment (contains the CMS address; may contain an API token)
+.env
+.env.*
+!.env.example
+
 # Logs and OS noise
 npm-debug.log*
 .DS_Store

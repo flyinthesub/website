@@ -1,44 +1,76 @@
 ---
 // =====================================================================
-// BLOG POST PAGE — renders one markdown post from src/content/blog/.
-// Nothing to edit here: the page is generated automatically for every
-// post; the markdown body is styled by the "prose" classes below.
+// BLOG POST PAGE — renders one post from the CMS.
+// Nothing to edit here: a page is generated for every published post.
+// The post body is a markdown field in Strapi, styled by the "prose"
+// classes below.
 // =====================================================================
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { SITE } from '../../data/site';
+import TagList from '../../components/blog/TagList.astro';
+import { getGlobal, formatDate } from '../../lib/content';
+import { requireImage, toImage } from '../../lib/strapi';
+import { optimizedSrc } from '../../lib/images';
 
 export async function getStaticPaths() {
-  const posts = await getCollection('blog');
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({ params: { slug: post.data.slug }, props: { post } }));
 }
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+const site = await getGlobal();
 
-const dateLabel = post.data.pubDate.toLocaleDateString('en-GB', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-});
+const cover = requireImage(post.data.cover, `post "${post.data.title}"`, post.data.coverAlt ?? '');
+
+// The post's cover doubles as its social-share image unless SEO overrides it.
+const shareImage = await optimizedSrc(post.data.seo?.ogImage ?? post.data.cover, 1200);
+
+// Related posts are chosen per-post in the CMS.
+const related = post.data.relatedPosts.map((item) => ({
+  ...item,
+  image: toImage(item.cover, item.title),
+}));
 ---
 
-<BaseLayout title={`${post.data.title} — ${SITE.name}`} description={post.data.description}>
+<BaseLayout
+  title={`${post.data.seo?.metaTitle ?? post.data.title} — ${site.siteName}`}
+  description={post.data.seo?.metaDescription ?? post.data.excerpt ?? site.metaDescription}
+  image={shareImage ?? undefined}
+>
   <article class="mx-auto max-w-3xl px-5 pt-36 pb-24 md:pt-44 md:pb-32">
     <!-- Post header -->
     <a href="/blog" class="font-mono text-xs tracking-[0.25em] text-fog uppercase hover:text-accent">
       ← All posts
     </a>
-    <h1 class="mt-6 font-display text-3xl leading-tight font-bold tracking-tight uppercase sm:text-4xl md:text-5xl">
+
+    {
+      post.data.category && (
+        <p class="mt-6 font-mono text-xs tracking-[0.25em] text-accent uppercase">
+          {post.data.category.name}
+        </p>
+      )
+    }
+
+    <h1 class="mt-3 font-display text-3xl leading-tight font-bold tracking-tight uppercase sm:text-4xl md:text-5xl">
       {post.data.title}
     </h1>
-    <p class="mt-4 font-mono text-xs tracking-[0.25em] text-fog uppercase">{dateLabel}</p>
+
+    {post.data.excerpt && <p class="mt-4 text-lg leading-relaxed text-fog">{post.data.excerpt}</p>}
+
+    <p class="mt-4 font-mono text-xs tracking-[0.25em] text-fog uppercase">
+      {formatDate(post.data.publishedDate)}
+    </p>
+
+    <TagList tags={post.data.tags} class="mt-6" />
 
     <div class="mt-10 overflow-hidden rounded-lg border border-line">
       <Image
-        src={post.data.cover}
-        alt={post.data.coverAlt}
+        src={cover.src}
+        alt={cover.alt}
+        width={cover.width}
+        height={cover.height}
         widths={[640, 960, 1400]}
         sizes="(min-width: 768px) 720px, 100vw"
         class="w-full object-cover"
@@ -51,5 +83,36 @@ const dateLabel = post.data.pubDate.toLocaleDateString('en-GB', {
     >
       <Content />
     </div>
+
+    <!-- Related posts -->
+    {
+      related.length > 0 && (
+        <aside class="mt-16 border-t border-line pt-10">
+          <h2 class="font-mono text-xs tracking-[0.3em] text-accent uppercase">Keep reading</h2>
+          <div class="mt-6 grid gap-8 sm:grid-cols-2">
+            {related.map((item) => (
+              <a href={`/blog/${item.slug}`} class="group">
+                {item.image && (
+                  <div class="overflow-hidden rounded-lg border border-line bg-panel">
+                    <Image
+                      src={item.image.src}
+                      alt={item.image.alt}
+                      width={item.image.width}
+                      height={item.image.height}
+                      widths={[320, 640]}
+                      sizes="(min-width: 640px) 50vw, 100vw"
+                      class="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  </div>
+                )}
+                <h3 class="mt-3 font-display text-base font-bold tracking-tight uppercase group-hover:text-accent">
+                  {item.title}
+                </h3>
+              </a>
+            ))}
+          </div>
+        </aside>
+      )
+    }
   </article>
 </BaseLayout>

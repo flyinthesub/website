@@ -1,19 +1,36 @@
 ---
 // =====================================================================
 // OUR WORK — horizontal video carousel.
-// The cards come from src/data/work.ts — edit them THERE.
+// The cards come from the "Work item" collection in the CMS; heading,
+// intro and the button live on the "Home page" single type.
 // Videos only download when the visitor presses play (preload="none"),
-// so the page stays fast no matter how many videos are listed.
+// so the page stays fast no matter how many are listed.
 // =====================================================================
 import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import SectionHeading from '../SectionHeading.astro';
-import { WORK } from '../../data/work';
+import { getHomePage } from '../../lib/content';
+import { requireImage } from '../../lib/strapi';
+import { optimizedSrc } from '../../lib/images';
+
+const home = await getHomePage();
+const workItems = (await getCollection('workItems')).sort((a, b) => a.data.order - b.data.order);
+
+// A <video poster> is a bare URL, so it can't go through <Image />; optimize
+// it here instead so the built page serves its own copy.
+const cards = await Promise.all(
+  workItems.map(async (item) => ({
+    ...item.data,
+    poster: requireImage(item.data.poster, `work item "${item.data.title}"`, item.data.title),
+    posterSrc: await optimizedSrc(item.data.poster, 720),
+  }))
+);
 ---
 
 <section id="work" class="py-24 md:py-32">
   <div class="mx-auto max-w-7xl px-5 md:px-8">
     <div class="flex flex-wrap items-end justify-between gap-6">
-      <SectionHeading eyebrow="Selected projects" title="Our work" />
+      <SectionHeading heading={home.workHeading} />
 
       <!-- Prev / next arrows (the track also scrolls by touch/drag) -->
       <div class="flex gap-3" data-reveal>
@@ -36,18 +53,23 @@ import { WORK } from '../../data/work';
       </div>
     </div>
 
-    <!-- Intro lines + call to action (copy from the original site) -->
-    <div class="mt-8 max-w-xl space-y-2 text-base leading-relaxed text-fog" data-reveal>
-      <p>→ Customize, adapt &amp; evolve in our innovation Hub.</p>
-      <p>→ Anything is possible. We create everything, from the design to the actual product.</p>
-    </div>
-    <a
-      href="/#contact"
-      class="mt-8 inline-block rounded-md bg-accent px-8 py-3 font-display font-bold tracking-wide text-ink uppercase transition-opacity hover:opacity-85"
+    <div
+      class="mt-8 max-w-xl space-y-2 text-base leading-relaxed text-fog [&_a]:text-accent [&_strong]:text-snow"
       data-reveal
-    >
-      Start a new project
-    </a>
+      set:html={home.workIntroHtml}
+    />
+
+    {
+      home.workCtaLabel && (
+        <a
+          href={home.workCtaHref ?? '/#contact'}
+          class="mt-8 inline-block rounded-md bg-accent px-8 py-3 font-display font-bold tracking-wide text-ink uppercase transition-opacity hover:opacity-85"
+          data-reveal
+        >
+          {home.workCtaLabel}
+        </a>
+      )
+    }
   </div>
 
   <!-- The scrollable track. snap-x makes cards click into place. -->
@@ -56,42 +78,49 @@ import { WORK } from '../../data/work';
     class="mt-12 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-5 pb-4 md:px-8 [scrollbar-width:thin]"
   >
     {
-      WORK.map((item) => (
-        <figure class="w-[60vw] max-w-[320px] flex-none snap-start sm:w-[38vw] md:w-[24vw]">
-          <div class="overflow-hidden rounded-lg border border-line bg-panel">
-            {item.video ? (
-              <video
-                controls
-                preload="none"
-                playsinline
-                poster={item.poster.src}
-                class="aspect-[9/16] w-full object-cover"
-              >
-                <source src={item.video} type="video/mp4" />
-              </video>
-            ) : (
-              /* No video file yet — show the poster with a play hint */
-              <div class="relative">
-                <Image
-                  src={item.poster}
-                  alt={item.title}
-                  widths={[320, 480, 720]}
-                  sizes="(min-width: 768px) 24vw, 60vw"
+      cards.map((card) => {
+        const poster = card.poster;
+        return (
+          <figure class="w-[60vw] max-w-[320px] flex-none snap-start sm:w-[38vw] md:w-[24vw]">
+            <div class="overflow-hidden rounded-lg border border-line bg-panel">
+              {card.video ? (
+                <video
+                  controls
+                  preload="none"
+                  playsinline
+                  poster={card.posterSrc}
                   class="aspect-[9/16] w-full object-cover"
-                />
-                <span class="absolute inset-0 flex items-center justify-center">
-                  <span class="flex h-14 w-14 items-center justify-center rounded-full border border-snow/40 bg-ink/60 text-xl backdrop-blur-sm">
-                    ▶
+                >
+                  <source src={card.video} type="video/mp4" />
+                </video>
+              ) : (
+                /* No video uploaded yet — show the poster with a play hint */
+                <div class="relative">
+                  <Image
+                    src={poster.src}
+                    alt={poster.alt}
+                    width={poster.width}
+                    height={poster.height}
+                    widths={[320, 480, 720]}
+                    sizes="(min-width: 768px) 24vw, 60vw"
+                    class="aspect-[9/16] w-full object-cover"
+                  />
+                  <span class="absolute inset-0 flex items-center justify-center">
+                    <span class="flex h-14 w-14 items-center justify-center rounded-full border border-snow/40 bg-ink/60 text-xl backdrop-blur-sm">
+                      ▶
+                    </span>
                   </span>
-                </span>
-              </div>
-            )}
-          </div>
-          <figcaption class="mt-3 flex items-baseline justify-between gap-4">
-            <span class="font-display text-sm font-bold tracking-wide uppercase">{item.title}</span>
-          </figcaption>
-        </figure>
-      ))
+                </div>
+              )}
+            </div>
+            <figcaption class="mt-3 flex items-baseline justify-between gap-4">
+              <span class="font-display text-sm font-bold tracking-wide uppercase">
+                {card.title}
+              </span>
+            </figcaption>
+          </figure>
+        );
+      })
     }
   </div>
 </section>

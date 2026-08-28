@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_shared_budget_options",
+  "info": {
+    "displayName": "Budget option",
+    "icon": "priceTag"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "kind": "singleType",
+  "collectionName": "home_pages",
+  "info": {
+    "singularName": "home-page",
+    "pluralName": "home-pages",
+    "displayName": "Home page",
+    "description": "All copy and imagery on the home page (site map \u00a73.1, HOME-01 to HOME-09)."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "heroEyebrow": {
+      "type": "string"
+    },
+    "heroHeadlineLine1": {
+      "type": "string",
+      "required": true
+    },
+    "heroHeadlineAccent": {
+      "type": "string"
+    },
+    "heroHeadlineLine2": {
+      "type": "string"
+    },
+    "heroIntro": {
+      "type": "text"
+    },
+    "heroBackground": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "heroBackgroundAlt": {
+      "type": "string"
+    },
+    "scrollCueLabel": {
+      "type": "string"
+    },
+    "scrollCueTarget": {
+      "type": "string"
+    },
+    "servicesHeading": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.section-heading"
+    },
+    "whatWeDoHeading": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.section-heading"
+    },
+    "whatWeDoBody": {
+      "type": "richtext"
+    },
+    "whatWeDoFootnote": {
+      "type": "string"
+    },
+    "workHeading": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.section-heading"
+    },
+    "workIntro": {
+      "type": "richtext"
+    },
+    "workCtaLabel": {
+      "type": "string"
+    },
+    "workCtaHref": {
+      "type": "string"
+    },
+    "rentalTeaserHeading": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.section-heading"
+    },
+    "rentalTeaserBody": {
+      "type": "text"
+    },
+    "rentalTeaserCtaLabel": {
+      "type": "string"
+    },
+    "rentalTeaserCtaHref": {
+      "type": "string"
+    },
+    "rentalTeaserImage": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "rentalTeaserImageAlt": {
+      "type": "string"
+    },
+    "blogHeading": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.section-heading"
+    },
+    "blogAllPostsLabel": {
+      "type": "string"
+    },
+    "clientsHeading": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.section-heading"
+    },
+    "aboutHeading": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.section-heading"
+    },
+    "aboutBody": {
+      "type": "richtext"
+    },
+    "contactHeading": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.section-heading"
+    },
+    "contactSubmitLabel": {
+      "type": "string"
+    },
+    "contactSuccessMessage": {
+      "type": "text"
+    },
+    "contactErrorMessage": {
+      "type": "text"
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    }
+  }
+}

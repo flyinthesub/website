@@ -2,12 +2,15 @@
   "name": "flying-submarine-website",
   "private": true,
   "version": "1.0.0",
-  "description": "Flying Submarine — creative technology studio in Beirut. Static website built with Astro + Tailwind CSS.",
+  "description": "Flying Submarine \u2014 creative technology studio in Beirut. Static website built with Astro + Tailwind CSS.",
   "type": "module",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "cms": "npm --prefix cms run develop",
+    "cms:seed": "node cms/scripts/seed.mjs",
+    "cms:export-seed": "node cms/scripts/export-seed.mjs",
     "fetch-assets": "node scripts/download-assets.mjs",
     "screenshots": "node scripts/screenshots.mjs"
   },

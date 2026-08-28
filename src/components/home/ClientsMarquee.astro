@@ -1,27 +1,38 @@
 ---
 // =====================================================================
 // CLIENTS & PARTNERS — the endlessly scrolling logo strip.
-// Logos come from src/data/clients.ts — edit them THERE.
-// The list is rendered twice so the CSS animation can loop seamlessly;
-// with "reduce motion" enabled it becomes a static wrapped grid.
+// Logos come from the "Client" collection in the CMS (the `order` field
+// sets the sequence). The list is rendered twice so the CSS animation
+// can loop seamlessly; with "reduce motion" enabled it stops.
 // =====================================================================
 import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import SectionHeading from '../SectionHeading.astro';
-import { CLIENTS } from '../../data/clients';
+import { getHomePage } from '../../lib/content';
+import { requireImage } from '../../lib/strapi';
+
+const home = await getHomePage();
+const clients = (await getCollection('clients')).sort((a, b) => a.data.order - b.data.order);
+const logos = clients.map((client) => ({
+  name: client.data.name,
+  image: requireImage(client.data.logo, `client "${client.data.name}"`, client.data.name),
+}));
 ---
 
 <section id="clients" class="border-y border-line bg-ink-deep py-24 md:py-28">
   <div class="mx-auto max-w-7xl px-5 md:px-8">
-    <SectionHeading eyebrow="Clients & partners" title="People we got the chance to work with" />
+    <SectionHeading heading={home.clientsHeading} />
   </div>
 
   <div class="mt-12 overflow-hidden" data-reveal>
     <div class="marquee-track flex w-max items-center gap-16 pr-16">
       {
-        [...CLIENTS, ...CLIENTS].map((client) => (
+        [...logos, ...logos].map((logo) => (
           <Image
-            src={client.logo}
-            alt={client.name}
+            src={logo.image.src}
+            alt={logo.image.alt}
+            width={logo.image.width}
+            height={logo.image.height}
             loading="eager"
             class="h-12 w-auto opacity-80 transition-opacity hover:opacity-100"
           />

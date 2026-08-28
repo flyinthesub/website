@@ -1,31 +1,35 @@
 ---
 // =====================================================================
 // BLOG INDEX — lists every post, newest first.
-// Nothing to edit here: posts appear automatically when a .md file is
-// added to src/content/blog/.
+// Posts come from the "Blog post" collection in the CMS and appear here
+// as soon as they are published. The page heading lives on the "Blog
+// index page" single type.
 // =====================================================================
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CodeDigits from '../../components/CodeDigits.astro';
-import { SITE } from '../../data/site';
+import { getGlobal, getBlogPage, formatDate } from '../../lib/content';
+import { requireImage } from '../../lib/strapi';
+import { optimizedSrc } from '../../lib/images';
 
-const posts = (await getCollection('blog')).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+const page = await getBlogPage();
+const site = await getGlobal();
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf()
 );
-
-const formatDate = (d: Date) =>
-  d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 ---
 
 <BaseLayout
-  title={`Blog — ${SITE.name}`}
-  description="Stories and ideas from the Flying Submarine studio: projection mapping, VR/AR, interactive installations and creative technology."
+  title={`${page.seo?.metaTitle ?? page.heading.title} — ${site.siteName}`}
+  description={page.seo?.metaDescription ?? site.metaDescription}
+  image={(await optimizedSrc(page.seo?.ogImage, 1200)) ?? undefined}
 >
   <!-- Page header -->
   <section class="mx-auto max-w-7xl px-5 pt-36 pb-16 md:px-8 md:pt-44">
     <p class="flex items-center gap-3 font-mono text-xs tracking-[0.35em] text-accent uppercase" data-reveal>
-      <span>Blog</span>
+      <span>{page.heading.eyebrow}</span>
       <CodeDigits length={6} />
     </p>
     <h1
@@ -33,7 +37,7 @@ const formatDate = (d: Date) =>
       data-reveal
       style="--reveal-delay: 120ms"
     >
-      Blog posts
+      {page.heading.title}
     </h1>
   </section>
 
@@ -41,31 +45,45 @@ const formatDate = (d: Date) =>
   <section class="mx-auto max-w-7xl px-5 pb-24 md:px-8 md:pb-32">
     <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
       {
-        posts.map((post, i) => (
-          <a
-            href={`/blog/${post.id}`}
-            class="group"
-            data-reveal
-            style={`--reveal-delay: ${(i % 3) * 100}ms`}
-          >
-            <div class="overflow-hidden rounded-lg border border-line bg-panel">
-              <Image
-                src={post.data.cover}
-                alt={post.data.coverAlt}
-                widths={[480, 800, 1200]}
-                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                class="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            </div>
-            <p class="mt-4 font-mono text-xs tracking-[0.25em] text-fog uppercase">
-              {formatDate(post.data.pubDate)}
-            </p>
-            <h2 class="mt-2 font-display text-xl font-bold tracking-tight uppercase group-hover:text-accent">
-              {post.data.title}
-            </h2>
-            <p class="mt-2 text-sm leading-relaxed text-fog">{post.data.description}</p>
-          </a>
-        ))
+        posts.map((post, i) => {
+          const cover = requireImage(
+            post.data.cover,
+            `post "${post.data.title}"`,
+            post.data.coverAlt ?? ''
+          );
+          return (
+            <a
+              href={`/blog/${post.data.slug}`}
+              class="group"
+              data-reveal
+              style={`--reveal-delay: ${(i % 3) * 100}ms`}
+            >
+              <div class="overflow-hidden rounded-lg border border-line bg-panel">
+                <Image
+                  src={cover.src}
+                  alt={cover.alt}
+                  width={cover.width}
+                  height={cover.height}
+                  widths={[480, 800, 1200]}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  class="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+              </div>
+              <p class="mt-4 font-mono text-xs tracking-[0.25em] text-fog uppercase">
+                {post.data.category && (
+                  <span class="text-accent">{post.data.category.name} · </span>
+                )}
+                {formatDate(post.data.publishedDate)}
+              </p>
+              <h2 class="mt-2 font-display text-xl font-bold tracking-tight uppercase group-hover:text-accent">
+                {post.data.title}
+              </h2>
+              {post.data.excerpt && (
+                <p class="mt-2 text-sm leading-relaxed text-fog">{post.data.excerpt}</p>
+              )}
+            </a>
+          );
+        })
       }
     </div>
   </section>

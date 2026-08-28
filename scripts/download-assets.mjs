@@ -4,9 +4,9 @@
 // Downloads every image/video the old Framer site uses from
 // framerusercontent.com into reference/original-assets/, plus a
 // manifest (reference/assets-manifest.json) mapping each source URL to
-// its local file. From there, files get sorted into src/assets/ and
-// public/videos/ to replace the generated placeholders — ask Claude
-// Code to help with the sorting; PLACEHOLDERS.md is the checklist.
+// its local file. The site's real images and videos now live in the
+// Strapi media library (see docs/CMS.md), so this script is only useful
+// for re-checking what the original Framer site served.
 //
 // Run with:  npm run fetch-assets
 //

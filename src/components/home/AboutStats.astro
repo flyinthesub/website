@@ -1,46 +1,32 @@
 ---
 // =====================================================================
 // ABOUT US — the studio story plus the big statistics.
-// The numbers live in src/data/site.ts (stats) — edit them THERE.
-// The paragraphs are the original site's "About Us." text
-// (see reference/copy.md).
+// The heading and story live on the "Home page" single type; the three
+// numbers are the "Stats" list on Global settings.
 // =====================================================================
 import SectionHeading from '../SectionHeading.astro';
-import { SITE } from '../../data/site';
+import { getGlobal, getHomePage } from '../../lib/content';
+
+const home = await getHomePage();
+const site = await getGlobal();
 ---
 
 <section id="about" class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
-  <SectionHeading eyebrow="Since 2019" title="About us" />
+  <SectionHeading heading={home.aboutHeading} />
 
-  <div class="mt-8 max-w-2xl space-y-5 text-base leading-relaxed text-fog md:text-lg" data-reveal>
-    <p>
-      Flying Submarine was founded in 2019 by a team of designers, developers,
-      and skilled workers to meet the demands of a rapidly evolving world. As
-      digital technology experts, we specialize in creating innovative and
-      unique experiences, from design and prototyping to the final product. We
-      don't shy away from challenges and embrace new frontiers, as we bring
-      imaginations to life.
-    </p>
-    <p>
-      Our bold approach and commitment to excellence make us the go-to partner
-      for both personal and business projects. At Flying Submarine, we offer a
-      one-of-a-kind experience by incorporating cutting-edge technology into
-      every project.
-    </p>
-    <p>
-      So whether it's a personal project or a business venture, let us help
-      you bring your ideas to life without any limits.
-    </p>
-  </div>
+  <div
+    class="mt-8 max-w-2xl space-y-5 text-base leading-relaxed text-fog md:text-lg [&_a]:text-accent [&_strong]:text-snow"
+    data-reveal
+    set:html={home.aboutBodyHtml}
+  />
 
   <dl class="mt-14 grid gap-10 sm:grid-cols-3">
     {
-      SITE.stats.map((stat, i) => (
-        <div
-          class="border-t border-line pt-6"
-          data-reveal
-          style={`--reveal-delay: ${i * 120}ms`}
-        >
+      site.stats.map((stat, i) => (
+        <div class="border-t border-line pt-6" data-reveal style={`--reveal-delay: ${i * 120}ms`}>
+          {stat.prefix && (
+            <dd class="font-mono text-xs tracking-[0.3em] text-fog uppercase">{stat.prefix}</dd>
+          )}
           <dd class="font-display text-5xl font-bold tracking-tight text-accent md:text-6xl">
             {stat.value}
           </dd>

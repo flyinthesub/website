@@ -1,0 +1,34 @@
+{
+  "kind": "collectionType",
+  "collectionName": "rental_categories",
+  "info": {
+    "singularName": "rental-category",
+    "pluralName": "rental-categories",
+    "displayName": "Rental category",
+    "description": "A section of the rental catalogue and the equipment inside it (site map §4.8)."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true
+    },
+    "order": {
+      "type": "integer",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "rental.item"
+    }
+  }
+}

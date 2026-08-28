@@ -2,70 +2,143 @@
 // =====================================================================
 // CONTACT FORM — name, email, budget, link, message.
 //
-// ⚠⚠⚠ TODO(REQUIRED BEFORE LAUNCH) ⚠⚠⚠
-// This form does NOT deliver messages yet! It posts to a placeholder
-// address. To make it work (takes ~5 minutes):
-//   1. Create a free form at https://formspree.io
-//   2. Copy the endpoint URL it gives you
-//   3. Paste it into `formEndpoint` in src/data/site.ts
-// (Alternative if you host on Netlify: Netlify Forms — see README.)
+// Messages are sent straight to the CMS and appear under
+// "Contact submissions" in the Strapi admin. Nothing else to set up —
+// no Formspree, no third party.
 //
-// The budget dropdown options also live in src/data/site.ts.
+// The heading, button wording and the two result messages live on the
+// "Home page" single type; the budget dropdown is the "Budget options"
+// list on Global settings.
+//
+// The one thing that must be right for this to work in production is
+// CORS_ORIGINS on the Strapi side: it has to include the address the
+// website is served from. See docs/CMS.md.
 // =====================================================================
 import SectionHeading from './SectionHeading.astro';
-import { SITE } from '../data/site';
+import { getGlobal, getHomePage, telHref } from '../lib/content';
+
+const home = await getHomePage();
+const site = await getGlobal();
 
 const inputClasses =
   'w-full rounded-md border border-line bg-panel px-4 py-3 text-snow placeholder:text-fog/60 focus:border-accent focus:outline-none';
+const labelClasses = 'font-mono text-xs tracking-[0.25em] text-fog uppercase';
 ---
 
 <section id="contact" class="border-t border-line bg-ink-deep">
   <div class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
-    <SectionHeading eyebrow="Contact" title="We reply within a day" />
+    <SectionHeading heading={home.contactHeading} />
 
-    <form
-      method="POST"
-      action={SITE.formEndpoint}
-      class="mt-12 grid max-w-2xl gap-6"
-      data-reveal
-    >
+    <form id="contact-form" class="mt-12 grid max-w-2xl gap-6" data-reveal novalidate>
       <div class="grid gap-6 sm:grid-cols-2">
         <label class="grid gap-2">
-          <span class="font-mono text-xs tracking-[0.25em] text-fog uppercase">Name</span>
+          <span class={labelClasses}>Name</span>
           <input type="text" name="name" required autocomplete="name" class={inputClasses} />
         </label>
 
         <label class="grid gap-2">
-          <span class="font-mono text-xs tracking-[0.25em] text-fog uppercase">Email</span>
+          <span class={labelClasses}>Email</span>
           <input type="email" name="email" required autocomplete="email" class={inputClasses} />
         </label>
       </div>
 
       <label class="grid gap-2">
-        <span class="font-mono text-xs tracking-[0.25em] text-fog uppercase">Budget</span>
+        <span class={labelClasses}>Budget</span>
         <select name="budget" class={inputClasses}>
-          {SITE.budgetOptions.map((option) => <option value={option}>{option}</option>)}
+          {site.budgetOptions.map((option) => <option value={option.label}>{option.label}</option>)}
         </select>
       </label>
 
       <label class="grid gap-2">
-        <span class="font-mono text-xs tracking-[0.25em] text-fog uppercase">
+        <span class={labelClasses}>
           Link <span class="normal-case">(your website / project reference — optional)</span>
         </span>
         <input type="url" name="link" placeholder="https://" class={inputClasses} />
       </label>
 
       <label class="grid gap-2">
-        <span class="font-mono text-xs tracking-[0.25em] text-fog uppercase">Message</span>
+        <span class={labelClasses}>Message</span>
         <textarea name="message" rows="5" required class={inputClasses}></textarea>
       </label>
 
+      {/* Spam trap: hidden from people, irresistible to bots. A filled-in
+          value means the submission is silently dropped. */}
+      <div class="absolute left-[-9999px]" aria-hidden="true">
+        <label>
+          Company
+          <input type="text" name="company" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+
       <button
         type="submit"
-        class="justify-self-start rounded-md bg-accent px-8 py-3 font-display font-bold tracking-wide text-ink uppercase transition-opacity hover:opacity-85"
+        class="justify-self-start rounded-md bg-accent px-8 py-3 font-display font-bold tracking-wide text-ink uppercase transition-opacity hover:opacity-85 disabled:opacity-50"
       >
-        Contact now
+        {home.contactSubmitLabel}
       </button>
+
+      <p id="contact-status" class="hidden text-sm" role="status" aria-live="polite"></p>
     </form>
+
+    <noscript>
+      <p class="mt-6 max-w-2xl text-sm text-fog">
+        The form needs JavaScript to send your message. You can reach us on
+        <a href={telHref(site.phone)} class="text-accent">{site.phone}</a> instead.
+      </p>
+    </noscript>
   </div>
 </section>
+
+<script
+  is:inline
+  define:vars={{
+    endpoint: `${import.meta.env.PUBLIC_STRAPI_URL ?? 'http://localhost:1337'}/api/submissions`,
+    successMessage: home.contactSuccessMessage,
+    errorMessage: home.contactErrorMessage,
+  }}
+>
+  const form = document.getElementById('contact-form');
+  const status = document.getElementById('contact-status');
+  const button = form?.querySelector('button[type="submit"]');
+
+  function show(message, ok) {
+    status.textContent = message;
+    status.classList.remove('hidden');
+    status.classList.toggle('text-accent', ok);
+    status.classList.toggle('text-red-400', !ok);
+  }
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const values = Object.fromEntries(new FormData(form));
+
+    // Honeypot filled in — pretend it worked and send nothing.
+    if (values.company) {
+      form.reset();
+      show(successMessage, true);
+      return;
+    }
+    delete values.company;
+
+    button.disabled = true;
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ data: values }),
+      });
+      if (!response.ok) throw new Error(String(response.status));
+
+      form.reset();
+      show(successMessage, true);
+    } catch {
+      show(errorMessage, false);
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>

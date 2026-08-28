@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_shared_section_headings",
+  "info": {
+    "displayName": "Section heading",
+    "icon": "typhoon"
+  },
+  "options": {},
+  "attributes": {
+    "eyebrow": {
+      "type": "string",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

@@ -1,43 +1,50 @@
 ---
 // =====================================================================
-// SERVICES GRID — the 8 service cards on the home page.
-// The cards' text and images come from src/data/services.ts — edit
-// them THERE, not here. This file only controls the layout.
+// SERVICES GRID — the service cards on the home page.
+// The cards come from the "Service" collection in the CMS: add, remove
+// or reorder them there (the `order` field sets the sequence). The
+// section heading lives on the "Home page" single type.
 // =====================================================================
 import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import SectionHeading from '../SectionHeading.astro';
-import { SERVICES } from '../../data/services';
+import { getHomePage } from '../../lib/content';
+import { requireImage } from '../../lib/strapi';
+
+const home = await getHomePage();
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <section id="services" class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
-  <SectionHeading eyebrow="Our services" title="Services" />
+  <SectionHeading heading={home.servicesHeading} />
 
   <div class="mt-14 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
     {
-      SERVICES.map((service, i) => (
-        <article
-          class="group"
-          data-reveal
-          style={`--reveal-delay: ${(i % 4) * 90}ms`}
-        >
-          <div class="overflow-hidden rounded-lg border border-line bg-panel">
-            <Image
-              src={service.image}
-              alt={service.title}
-              widths={[400, 800, 1200]}
-              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-              class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-          </div>
-          <p class="mt-5 font-mono text-xs tracking-[0.3em] text-accent">
-            {String(i + 1).padStart(2, '0')}
-          </p>
-          <h3 class="mt-2 font-display text-lg font-bold tracking-tight uppercase">
-            {service.title}
-          </h3>
-          <p class="mt-2 text-sm leading-relaxed text-fog">{service.description}</p>
-        </article>
-      ))
+      services.map((service, i) => {
+        const image = requireImage(service.data.image, `service "${service.data.title}"`, service.data.title);
+        return (
+          <article class="group" data-reveal style={`--reveal-delay: ${(i % 4) * 90}ms`}>
+            <div class="overflow-hidden rounded-lg border border-line bg-panel">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                width={image.width}
+                height={image.height}
+                widths={[400, 800, 1200]}
+                sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                class="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+            <p class="mt-5 font-mono text-xs tracking-[0.3em] text-accent">
+              {String(i + 1).padStart(2, '0')}
+            </p>
+            <h3 class="mt-2 font-display text-lg font-bold tracking-tight uppercase">
+              {service.data.title}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-fog">{service.data.description}</p>
+          </article>
+        );
+      })
     }
   </div>
 </section>

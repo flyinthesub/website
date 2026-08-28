@@ -1,60 +1,76 @@
 ---
 // =====================================================================
 // BLOG TEASER — shows the most recent blog post on the home page.
-// Nothing to edit here: it automatically picks the newest post from
-// src/content/blog/ (by pubDate).
+// Nothing to choose here: it picks the newest post by its publication
+// date. The heading and the "all posts" wording come from the "Home
+// page" single type.
 // =====================================================================
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import SectionHeading from '../SectionHeading.astro';
+import TagList from '../blog/TagList.astro';
+import { getHomePage, formatDate } from '../../lib/content';
+import { requireImage } from '../../lib/strapi';
 
-const posts = (await getCollection('blog')).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+const home = await getHomePage();
+
+const posts = (await getCollection('posts')).sort(
+  (a, b) => b.data.publishedDate.valueOf() - a.data.publishedDate.valueOf()
 );
 const latest = posts[0];
 
-const dateLabel = latest?.data.pubDate.toLocaleDateString('en-GB', {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-});
+const cover = latest
+  ? requireImage(latest.data.cover, `post "${latest.data.title}"`, latest.data.coverAlt ?? '')
+  : null;
 ---
 
 {
-  latest && (
+  latest && cover && (
     <section class="mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
       <div class="flex flex-wrap items-end justify-between gap-6">
-        <SectionHeading eyebrow="Blog posts" title="Our latest blog post" />
+        <SectionHeading heading={home.blogHeading} />
         <a
           href="/blog"
           class="font-mono text-xs tracking-[0.25em] text-accent uppercase hover:underline"
           data-reveal
         >
-          All posts →
+          {home.blogAllPostsLabel}
         </a>
       </div>
 
       <a
-        href={`/blog/${latest.id}`}
+        href={`/blog/${latest.data.slug}`}
         class="group mt-12 grid gap-8 md:grid-cols-2 md:items-center"
         data-reveal
       >
         <div class="overflow-hidden rounded-lg border border-line bg-panel">
           <Image
-            src={latest.data.cover}
-            alt={latest.data.coverAlt}
+            src={cover.src}
+            alt={cover.alt}
+            width={cover.width}
+            height={cover.height}
             widths={[480, 800, 1200]}
             sizes="(min-width: 768px) 50vw, 100vw"
             class="aspect-video w-full object-cover transition-transform duration-500 group-hover:scale-105"
           />
         </div>
         <div>
-          <p class="font-mono text-xs tracking-[0.25em] text-fog uppercase">{dateLabel}</p>
+          <p class="font-mono text-xs tracking-[0.25em] text-fog uppercase">
+            {latest.data.category && (
+              <span class="text-accent">{latest.data.category.name} · </span>
+            )}
+            {formatDate(latest.data.publishedDate)}
+          </p>
           <h3 class="mt-3 font-display text-2xl font-bold tracking-tight uppercase group-hover:text-accent md:text-3xl">
             {latest.data.title}
           </h3>
-          <p class="mt-4 leading-relaxed text-fog">{latest.data.description}</p>
-          <p class="mt-6 font-mono text-xs tracking-[0.25em] text-accent uppercase">Read the story →</p>
+          {latest.data.excerpt && (
+            <p class="mt-4 leading-relaxed text-fog">{latest.data.excerpt}</p>
+          )}
+          <TagList tags={latest.data.tags} class="mt-6" />
+          <p class="mt-6 font-mono text-xs tracking-[0.25em] text-accent uppercase">
+            Read the story →
+          </p>
         </div>
       </a>
     </section>

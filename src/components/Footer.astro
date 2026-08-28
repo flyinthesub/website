@@ -1,12 +1,16 @@
 ---
 // =====================================================================
-// FOOTER — address, phone, and social links.
-// All the actual text lives in src/data/site.ts — edit it there.
+// FOOTER — tagline, contact details, social and legal links.
+// Every word here comes from "Global settings" in the CMS.
 // =====================================================================
-import { SITE } from '../data/site';
+import { getGlobal, telHref } from '../lib/content';
 import CodeDigits from './CodeDigits.astro';
 
+const site = await getGlobal();
 const year = new Date().getFullYear();
+
+const [brandLead, ...brandRest] = site.siteName.split(' ');
+const brandTail = brandRest.join(' ');
 ---
 
 <footer class="border-t border-line bg-ink-deep">
@@ -15,13 +19,13 @@ const year = new Date().getFullYear();
       <!-- Brand -->
       <div>
         <p class="font-display text-lg font-bold tracking-[0.18em] uppercase">
-          Flying<span class="text-accent">Submarine</span>
+          {brandLead}<span class="text-accent">{brandTail}</span>
         </p>
         <p class="mt-3 font-mono text-[10px] tracking-[0.2em] text-fog uppercase">
-          {SITE.footerTagline}
+          {site.footerTagline}
         </p>
         <p class="mt-3 max-w-xs text-sm leading-relaxed text-fog">
-          {SITE.footerBlurb}
+          {site.footerBlurb}
         </p>
       </div>
 
@@ -30,11 +34,35 @@ const year = new Date().getFullYear();
         <p class="font-mono text-xs tracking-[0.25em] text-fog uppercase">Contact</p>
         <ul class="mt-3 space-y-2">
           <li>
-            <a href={`tel:${SITE.phone.replace(/\s/g, '')}`} class="transition-colors hover:text-accent">
-              {SITE.phone}
+            <a href={telHref(site.phone)} class="transition-colors hover:text-accent">
+              {site.phone}
             </a>
           </li>
-          <li class="text-fog">{SITE.address}</li>
+          {
+            site.email && (
+              <li>
+                <a href={`mailto:${site.email}`} class="transition-colors hover:text-accent">
+                  {site.email}
+                </a>
+              </li>
+            )
+          }
+          <li class="text-fog">
+            {
+              site.mapUrl ? (
+                <a
+                  href={site.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="transition-colors hover:text-accent"
+                >
+                  {site.address}
+                </a>
+              ) : (
+                site.address
+              )
+            }
+          </li>
         </ul>
       </div>
 
@@ -42,33 +70,42 @@ const year = new Date().getFullYear();
       <div class="text-sm">
         <p class="font-mono text-xs tracking-[0.25em] text-fog uppercase">Follow us</p>
         <ul class="mt-3 space-y-2">
-          <li>
-            <a
-              href={SITE.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="transition-colors hover:text-accent"
-            >
-              Instagram ↗
-            </a>
-          </li>
-          <li>
-            <a
-              href={SITE.tiktok}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="transition-colors hover:text-accent"
-            >
-              TikTok ↗
-            </a>
-          </li>
+          {
+            site.socialLinks.map((social) => (
+              <li>
+                <a
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="transition-colors hover:text-accent"
+                >
+                  {social.platform} ↗
+                </a>
+              </li>
+            ))
+          }
         </ul>
       </div>
     </div>
 
     <!-- Bottom strip -->
     <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
-      <p class="text-xs text-fog">© {year} {SITE.name}. All rights reserved.</p>
+      <p class="text-xs text-fog">© {year} {site.siteName}. {site.copyright}</p>
+
+      {
+        site.legalLinks.length > 0 && (
+          <ul class="flex gap-6">
+            {site.legalLinks.map((link) => (
+              <li>
+                <a href={link.href} class="text-xs text-fog transition-colors hover:text-accent">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+
       <CodeDigits length={10} />
     </div>
   </div>

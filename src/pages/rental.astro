@@ -1,28 +1,36 @@
 ---
 // =====================================================================
 // RENTAL PAGE — the equipment catalogue.
-// The categories and items come from src/data/rental.ts — edit THERE.
-// Every category is a section with a photo card per item, like the
-// original site.
+// Categories and their equipment come from the "Rental category"
+// collection in the CMS: each category holds a list of items, and the
+// `order` field sets the sequence. Headings and the closing call to
+// action live on the "Rental page" single type.
 // =====================================================================
 import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import CodeDigits from '../components/CodeDigits.astro';
-import { RENTAL } from '../data/rental';
-import { SITE } from '../data/site';
+import { getGlobal, getRentalPage, telHref } from '../lib/content';
+import { requireImage } from '../lib/strapi';
+import { optimizedSrc } from '../lib/images';
 
-const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+const page = await getRentalPage();
+const site = await getGlobal();
+const categories = (await getCollection('rentalCategories')).sort(
+  (a, b) => a.data.order - b.data.order
+);
 ---
 
 <BaseLayout
-  title={`Rent Our Equipment — ${SITE.name}`}
-  description="Rent projectors, screens, LED panels, touchscreens, computing power, sensors and ready-made installations in Lebanon — professional AV equipment with support from the Flying Submarine team."
+  title={`${page.seo?.metaTitle ?? page.heading.title} — ${site.siteName}`}
+  description={page.seo?.metaDescription ?? site.metaDescription}
+  image={(await optimizedSrc(page.seo?.ogImage, 1200)) ?? undefined}
 >
   <!-- Page header -->
   <section class="mx-auto max-w-7xl px-5 pt-36 pb-12 md:px-8 md:pt-44">
     <p class="flex items-center gap-3 font-mono text-xs tracking-[0.35em] text-accent uppercase" data-reveal>
-      <span>Rental</span>
+      <span>{page.heading.eyebrow}</span>
       <CodeDigits length={6} />
     </p>
     <h1
@@ -30,7 +38,7 @@ const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
       data-reveal
       style="--reveal-delay: 120ms"
     >
-      Rent our equipment
+      {page.heading.title}
     </h1>
   </section>
 
@@ -38,13 +46,13 @@ const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   <nav class="mx-auto max-w-7xl px-5 pb-12 md:px-8" aria-label="Equipment categories" data-reveal>
     <ul class="flex flex-wrap gap-x-6 gap-y-2">
       {
-        RENTAL.map((category) => (
+        categories.map((category) => (
           <li>
             <a
-              href={`#${slug(category.name)}`}
+              href={`#${category.data.slug}`}
               class="font-mono text-xs tracking-[0.2em] text-fog uppercase transition-colors hover:text-accent"
             >
-              {category.name}
+              {category.data.name}
             </a>
           </li>
         ))
@@ -55,35 +63,41 @@ const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   <!-- Catalogue -->
   <section class="mx-auto max-w-7xl space-y-16 px-5 pb-24 md:px-8 md:pb-32">
     {
-      RENTAL.map((category, i) => (
-        <div id={slug(category.name)} class="scroll-mt-28">
+      categories.map((category, i) => (
+        <div id={category.data.slug} class="scroll-mt-28">
           <div class="flex items-baseline gap-4 border-b border-line pb-4">
             <span class="font-mono text-xs tracking-[0.3em] text-accent">
               {String(i + 1).padStart(2, '0')}
             </span>
             <h2 class="font-display text-2xl font-bold tracking-tight uppercase md:text-3xl">
-              {category.name}
+              {category.data.name}
             </h2>
           </div>
 
           <ul class="mt-8 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-5">
-            {category.items.map((item) => (
-              <li
-                class="overflow-hidden rounded-lg border border-line bg-panel"
-                data-reveal
-              >
-                <Image
-                  src={item.image}
-                  alt={item.name}
-                  widths={[320, 480, 640]}
-                  sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
-                  class="aspect-square w-full object-cover"
-                />
-                <p class="p-4 font-display text-xs font-bold tracking-wide uppercase">
-                  {item.name}
-                </p>
-              </li>
-            ))}
+            {category.data.items.map((item) => {
+              const image = requireImage(
+                item.image,
+                `rental item "${item.name}" in "${category.data.name}"`,
+                item.name
+              );
+              return (
+                <li class="overflow-hidden rounded-lg border border-line bg-panel" data-reveal>
+                  <Image
+                    src={image.src}
+                    alt={image.alt}
+                    width={image.width}
+                    height={image.height}
+                    widths={[320, 480, 640]}
+                    sizes="(min-width: 1024px) 20vw, (min-width: 640px) 33vw, 50vw"
+                    class="aspect-square w-full object-cover"
+                  />
+                  <p class="p-4 font-display text-xs font-bold tracking-wide uppercase">
+                    {item.name}
+                  </p>
+                </li>
+              );
+            })}
           </ul>
         </div>
       ))
@@ -93,23 +107,24 @@ const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   <!-- Call to action -->
   <section class="border-t border-line bg-ink-deep">
     <div class="mx-auto max-w-7xl px-5 py-20 text-center md:px-8">
-      <SectionHeading eyebrow="Availability & pricing" title="Tell us about your event" center />
-      <p class="mx-auto mt-6 max-w-xl text-fog" data-reveal>
-        Rates depend on dates and duration — get in touch and we'll send you a
-        quote the same day.
-      </p>
+      <SectionHeading heading={page.ctaHeading} center />
+      <div
+        class="mx-auto mt-6 max-w-xl text-fog [&_a]:text-accent [&_strong]:text-snow"
+        data-reveal
+        set:html={page.ctaBodyHtml}
+      />
       <div class="mt-8 flex flex-wrap justify-center gap-4" data-reveal>
         <a
-          href="/#contact"
+          href={page.ctaPrimaryHref}
           class="rounded-md bg-accent px-8 py-3 font-display font-bold tracking-wide text-ink uppercase transition-opacity hover:opacity-85"
         >
-          Request a quote
+          {page.ctaPrimaryLabel}
         </a>
         <a
-          href={`tel:${SITE.phone.replace(/\s/g, '')}`}
+          href={telHref(site.phone)}
           class="rounded-md border border-line px-8 py-3 font-display font-bold tracking-wide uppercase transition-colors hover:border-accent hover:text-accent"
         >
-          {SITE.phone}
+          {site.phone}
         </a>
       </div>
     </div>

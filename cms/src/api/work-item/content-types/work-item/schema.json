@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "work_items",
+  "info": {
+    "singularName": "work-item",
+    "pluralName": "work-items",
+    "displayName": "Work item",
+    "description": "Videos in the home page work carousel (site map §4.2)."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "video": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "videos"
+      ]
+    },
+    "poster": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ],
+      "required": true
+    },
+    "order": {
+      "type": "integer",
+      "required": true
+    }
+  }
+}
